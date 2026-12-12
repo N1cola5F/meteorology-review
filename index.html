@@ -2345,6 +2345,140 @@ html[data-theme="dark"] .mcq-item {
   }
 }
 </style>
+  <style id="reader-glass-css">/* Interaction details for the original Measure reader. Paper, type and chapter layout
+   continue to come from measure-theme.css. */
+@media screen {
+  .reader-switch { position:relative; user-select:none; -webkit-user-select:none; touch-action:pan-y; }
+  .reader-switch button[aria-pressed=true] { background:transparent; color:#e8e1d1; font-weight:400; }
+  .reader-lens {
+    position:absolute; inset:0 auto 0 0; z-index:1;
+    pointer-events:none; overflow:hidden;
+    color:#161b26; background:#f8f4e9;
+    box-shadow:inset 0 1px rgba(255,255,255,.7);
+  }
+  .reader-lens span {
+    position:absolute; top:0; bottom:0; display:grid; place-items:center;
+    white-space:nowrap; font:700 12.5px var(--font-serif);
+  }
+  .reader-switch.sliding, .reader-switch.sliding button { cursor:grabbing; }
+  .reader-switch.sliding .reader-lens {
+    background:rgba(248,244,233,.94); box-shadow:inset 0 1px white, 0 1px 6px #0003;
+  }
+  .reader-switch button:focus-visible { outline:2px solid #d29f86; outline-offset:-3px; }
+  .reader-switch:has(button[aria-pressed=true]:focus-visible) .reader-lens {
+    box-shadow:inset 0 0 0 2px #8b2635;
+  }
+
+  /* Native input remains in charge of mouse, touch, keys and step rounding.
+     Keep the original navy dot at rest. Surface and readout expand only during a drag. */
+  .reader-slider {
+    position:relative; display:block; width:100%; height:30px;
+    min-width:0; overflow:visible; --rail:rgba(80,70,54,.18);
+  }
+  html[data-theme=dark] .reader-slider { --rail:rgba(185,212,230,.22); }
+  .viz-toolbar .reader-slider { width:142px; max-width:100%; }
+  .reader-slider>span, .reader-thumb { position:absolute; pointer-events:none; }
+  .reader-rail {
+    top:calc(50% - 2px); left:0; right:0; height:4px;
+    border-radius:2px; background:var(--rail);
+  }
+  .reader-rail::before {
+    content:''; position:absolute; inset:0 auto 0 0; width:13px;
+    background:var(--navy); border-radius:2px 0 0 2px;
+  }
+  .reader-fill { display:block; height:100%; margin:0 13px; background:var(--navy); transform-origin:left; }
+  .reader-run { top:50%; left:13px; right:13px; }
+  .reader-thumb {
+    top:-8px; margin-left:-8px; width:16px; height:16px;
+    background:var(--navy); border-radius:50%;
+    box-shadow:inset 0 1px 1px #fff5, 0 1px 2px #131b2840;
+    transition:transform 180ms cubic-bezier(.2,.85,.26,1.2), scale 90ms ease-out;
+  }
+  .reader-thumb::after {
+    content:''; position:absolute; inset:-3px -8px; border-radius:12px;
+    background:linear-gradient(170deg,#ffffffe8,#ffffff7f 47%,#ffffffad);
+    box-shadow:inset 0 1px 1px white, inset 0 -1px 2px #1e3a5f40,
+               0 2px 6px #17223433, 0 0 0 1px #1e3a5f26;
+    -webkit-backdrop-filter:blur(1.5px); backdrop-filter:blur(1.5px);
+    opacity:0; transform:scale(.5,.7);
+    transition:transform 160ms cubic-bezier(.2,.84,.26,1.18), opacity 100ms ease-out;
+  }
+  .held .reader-thumb::after { opacity:1; transform:scale(1); }
+  .reader-value {
+    font-variant-numeric:tabular-nums;
+    transition:color 100ms ease-out, background-color 100ms ease-out, box-shadow 100ms ease-out;
+  }
+  body .reader-value.value-active {
+    color:var(--paper); background-color:var(--navy);
+    box-shadow:0 0 0 3px var(--navy), 0 2px 7px #1e3a5f30;
+    border-radius:1px;
+  }
+  body .reader-slider input[type=range] {
+    position:absolute; inset:0; width:100%; min-width:0; max-width:none; height:100%;
+    opacity:0; margin:0; border:0; padding:0; touch-action:pan-y;
+    cursor:grab; -webkit-appearance:none; appearance:none;
+  }
+  body .reader-slider.held input { cursor:grabbing; }
+  .reader-slider input::-webkit-slider-thumb { -webkit-appearance:none; width:26px; height:28px; }
+  .reader-slider input::-moz-range-thumb { width:26px; height:28px; border:none; }
+  .reader-slider:has(:focus-visible) .reader-thumb {
+    outline:2px solid var(--burgundy); outline-offset:3px;
+  }
+  #ocean-settings-panel {
+    border-radius:7px; transform-origin:94% bottom;
+    -webkit-backdrop-filter:blur(15px) saturate(115%); backdrop-filter:blur(15px) saturate(115%);
+    box-shadow:inset 0 1px 1px #fffe, 0 2px 6px #201a1012, 0 15px 42px #1a1f2e26;
+  }
+  html[data-theme=dark] #ocean-settings-panel {
+    box-shadow:inset 0 1px 1px #fff2, 0 2px 6px #0002, 0 18px 45px #0006;
+  }
+  .ocean-panel-heading {
+    cursor:grab; touch-action:none; -webkit-user-select:none; user-select:none;
+  }
+  .ocean-panel-heading:active { cursor:grabbing; }
+  .ocean-icon-btn svg { pointer-events:none; }
+  .ocean-panel-heading .reader-close {
+    border:0; background:none; color:var(--ink-soft); cursor:pointer;
+    margin:-7px -8px -7px 0; padding:0; width:36px; height:36px;
+    font:normal 21px/1 var(--font-serif);
+  }
+  .ocean-panel-heading .reader-close:hover { color:var(--burgundy); }
+  .mcq-opt:has(:checked) { border-color:var(--navy); }
+  .mcq-opt, .rubric label { transition:background-color 120ms ease-out; }
+  .mcq-opt:has(:checked), .rubric label:has(:checked) { background-color:var(--navy-soft); }
+  .rubric input, .mcq-opt input, .viz-toolbar input { accent-color:var(--navy); }
+  .viz-btn:active, .reader-close:active, .ocean-action:active, .overview-actions a:active {
+    transform:scale(.98);
+  }
+  .topbar .tools, .topbar .searchbox, .topbar .searchbox input { min-width:0; }
+  .viz-workbench { scroll-margin-top:calc(var(--topbar-h) + 16px); }
+}
+@media screen and (max-width:640px) {
+  .topbar { gap:3px 8px; }
+  .topbar .tools { display:contents; }
+  .language-switch { order:5; margin:2px 0 0; }
+  .topbar .searchbox { flex:1 1 52px; min-width:52px; max-width:172px; }
+  .topbar .searchbox input { width:100%; }
+}
+@media screen and (prefers-reduced-motion:reduce) {
+  .reader-slider *, .reader-thumb::after, .reader-value, .mcq-opt, .rubric label, #ocean-settings-panel {
+    animation:none !important; transition:none !important;
+  }
+  .viz-btn:active, .reader-close:active, .ocean-action:active, .overview-actions a:active { transform:none; }
+}
+@media screen and (prefers-reduced-transparency:reduce) {
+  #ocean-settings-panel { background:var(--paper) !important; backdrop-filter:none; }
+  .reader-thumb::after { background:#f8f4e9; }
+}
+@media (forced-colors:active) {
+  .reader-switch button[aria-pressed=true] { border:2px solid Highlight; }
+  .reader-lens, .reader-slider>span { display:none; }
+  body .reader-slider input[type=range], .reader-slider input::-webkit-slider-thumb { opacity:1; appearance:auto; }
+}
+@media print {
+  .reader-lens, .reader-slider>span, .reader-close { display:none !important; }
+}
+</style>
 </head>
 <body data-lang="zh">
   <a class="skip-link" href="#main">跳至正文 Skip to Content</a>
@@ -17590,5 +17724,262 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
       }
     })();
   </script>
+  <script id="reader-glass-js">/* The reader and Ocean remain the only owners of values, routes and storage. */
+(() => {
+  'use strict';
+  const get = id => document.getElementById(id);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (value, lo, hi) => Math.max(lo, Math.min(value, hi));
+
+  // Keep the focusable native range and its step/keyboard semantics. Only paint the surface.
+  function slider(input) {
+    const box = document.createElement('span');
+    box.className = 'reader-slider';
+    box.innerHTML = '<span aria-hidden="true" class="reader-rail"><span class="reader-fill"></span></span>' +
+      '<span aria-hidden="true" class="reader-run"><span class="reader-thumb"></span></span>';
+    const output = get(input.id+'-val') || get(input.id+'-value') || (input.id==='latch-pulse' ? get('latch-value') : null);
+    const label = input.closest('.viz-slider-row')?.querySelector('label > span');
+    if (label) {
+      label.id = input.id+'-label';
+      label.parentElement.htmlFor = input.id;
+      input.setAttribute('aria-labelledby', label.id);
+    }
+    // With a min of .62, a .02 step would round the original 85% to 86%.
+    if (input.id==='ocean-paper-alpha') {
+      input.step='0.01';
+      input.value=String(parseFloat(output.textContent)/100);
+    }
+    const play = input.id==='af-prog' ? get('af-play') : input.id==='fr-pos' ? get('fr-play') : null;
+    if (play) {
+      const pause = () => { if (play.textContent.includes('⏸')) play.click(); };
+      input.addEventListener('pointerdown',pause);
+      input.addEventListener('input',pause);
+    }
+    input.before(box);
+    box.append(input);
+    const thumb = box.querySelector('.reader-thumb');
+    if (output) output.classList.add('reader-value');
+    const fill = box.querySelector('.reader-fill');
+    let lastRatio, lastTime, settle;
+    const paint = () => {
+      const ratio = clamp((input.valueAsNumber - Number(input.min))/(Number(input.max)-Number(input.min)),0,1);
+      const display = output?.textContent || input.value;
+      if (input.getAttribute('aria-valuetext')!==display) {
+        input.setAttribute('aria-valuetext',display);
+      }
+      if (lastRatio===ratio) return;
+      const now = performance.now();
+      // Keep the thumb centred on the browser's 26px native thumb at both endpoints.
+      thumb.style.left = ratio*100+'%';
+      fill.style.transform = 'scaleX('+ratio+')';
+
+      if (box.classList.contains('held') && !reduced.matches) {
+        const speed = Math.min(1, Math.abs(ratio-lastRatio)*350 / Math.max(12,now-lastTime));
+        thumb.style.scale = (1+speed*.16)+' '+(1-speed*.08);
+        clearTimeout(settle);
+        settle = setTimeout(()=>{thumb.style.scale='';},90);
+      }
+      lastTime = now;
+      lastRatio = ratio;
+    };
+    input.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button!==0) return;
+      box.classList.add('held');
+      output?.classList.add('value-active');
+      lastTime = performance.now();
+      const release = event => {
+        if (event.type==='blur' ? event.target!==window : event.pointerId!==e.pointerId) return;
+        clearTimeout(settle);
+        thumb.style.scale = '';
+        box.classList.remove('held');
+        output?.classList.remove('value-active');
+        for(const type of ['pointerup','pointercancel','blur']) window.removeEventListener(type,release,true);
+      };
+      for(const type of ['pointerup','pointercancel','blur']) window.addEventListener(type,release,true);
+    });
+    // The lab can change a value without firing input (presets, dew point limits, playback).
+    if (output) new MutationObserver(paint).observe(output,{childList:true,characterData:true,subtree:true});
+    input.addEventListener('input',paint);
+    input.addEventListener('change',paint);
+    paint();
+  }
+
+  // Move the original ivory rectangle. The duplicate labels are clipped to its edge
+  // so the text changes colour exactly as the selection crosses it.
+  function languageRail(group) {
+    const buttons = [...group.querySelectorAll('button')];
+    const lens = document.createElement('span');
+    lens.className = 'reader-lens';
+    lens.setAttribute('aria-hidden','true');
+    const copies = buttons.map(b=>{
+      const label = document.createElement('span');
+      label.textContent = b.textContent;
+      lens.append(label);
+      return label;
+    });
+    group.append(lens);
+    group.classList.add('reader-switch');
+    const selected = () => buttons.find(b=>b.getAttribute('aria-pressed')==='true') || buttons[0];
+    let x=0, velocity=0, goal=0, frame=0, last=0, drag=null;
+    function paint(pos) {
+      x=pos;
+      lens.style.transform = 'translate3d('+pos+'px,0,0)';
+      copies.forEach(el=>el.style.transform = 'translate3d('+(-pos)+'px,0,0)');
+    }
+    function tick(time) {
+      const dt=clamp((time-last)/1000,.001,.032);
+      last=time;
+      // Analytic critically damped spring. Retarget without resetting position or velocity.
+      const omega=34, decay=Math.exp(-omega*dt), gap=x-goal, c=velocity+omega*gap;
+      velocity=(velocity-omega*c*dt)*decay;
+      paint(goal+(gap+c*dt)*decay);
+      if (Math.abs(x-goal)<.1 && Math.abs(velocity)<3) {
+        paint(goal);frame=velocity=0;
+      } else frame=requestAnimationFrame(tick);
+    }
+    function move(instant=false) {
+      if(drag) return;
+      const b=selected();
+      goal=b.offsetLeft;
+      lens.style.width=b.offsetWidth+'px';
+      if(instant || reduced.matches || b.matches(':focus-visible')) {
+        cancelAnimationFrame(frame);frame=velocity=0;paint(goal);
+      } else if(!frame && x!==goal) {
+        last=performance.now();
+        frame=requestAnimationFrame(tick);
+      }
+    }
+    function layout() {
+      buttons.forEach((b,i)=>{
+        copies[i].style.left=b.offsetLeft+'px';
+        copies[i].style.width=b.offsetWidth+'px';
+      });
+      move(true);
+    }
+    const resize=new ResizeObserver(layout);
+    const state=new MutationObserver(()=>move());
+    buttons.forEach(b=>{
+      state.observe(b,{attributes:true,attributeFilter:['aria-pressed']});
+      resize.observe(b);
+    });
+    layout();
+    group.addEventListener('keydown',e=>{
+      const i=buttons.indexOf(e.target);
+      const n=buttons.length;
+      const next={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[e.key];
+      if(i===-1 || !Number.isInteger(next)) return;
+      e.preventDefault();
+      buttons[next].focus({preventScroll:true});
+      buttons[next].click();
+      move(true);
+    });
+    group.addEventListener('pointerdown',e=>{
+      const button=e.target.closest('button');
+      if (!button || drag || !e.isPrimary || e.button!==0) return;
+      const local=e.clientX-group.getBoundingClientRect().left-group.clientLeft;
+      drag={id:e.pointerId,start:e.clientX,last:e.clientX,time:e.timeStamp,offset:local-(button===selected()?x:button.offsetLeft),sliding:false};
+      button.setPointerCapture(e.pointerId);
+    });
+    group.addEventListener('pointermove',e=>{
+      if (e.pointerId!==drag?.id || (!drag.sliding && Math.abs(e.clientX-drag.start)<5)) return;
+      cancelAnimationFrame(frame);frame=0;
+      drag.sliding=true;
+      group.classList.add('sliding');
+      const newX = e.clientX-group.getBoundingClientRect().left-group.clientLeft-drag.offset;
+      velocity=clamp(1000*(e.clientX-drag.last)/Math.max(8,e.timeStamp-drag.time),-850,850);
+      drag.last=e.clientX;drag.time=e.timeStamp;
+      paint(clamp(newX,0,group.clientWidth-lens.offsetWidth));
+    });
+    let swallow=false;
+    group.addEventListener('click',e=>{
+      if(swallow && e.isTrusted && e.detail) {
+        e.preventDefault();e.stopImmediatePropagation();swallow=false;
+      }
+    },true);
+    function finish(e) {
+      if(e.pointerId!==drag?.id) return;
+      const {sliding,time}=drag;
+      drag=null;
+      group.classList.remove('sliding');
+      if(!sliding) return;
+      if(e.timeStamp-time>70) velocity=0;
+      if(e.type==='pointerup') {
+        const distance=b=>Math.abs(b.offsetLeft+b.offsetWidth/2-x-lens.offsetWidth/2);
+        const target=buttons.reduce((a,b)=>distance(a)<distance(b)?a:b);
+        swallow=true;
+        setTimeout(()=>{swallow=false;},350);
+        target.focus({preventScroll:true});
+        if(target!==selected()) target.click();
+      }
+      move();
+    }
+    group.addEventListener('pointerdown',()=>{swallow=false;},true);
+    for(const t of ['pointerup','pointercancel','lostpointercapture']) group.addEventListener(t,finish);
+  }
+
+  function feedback() {
+    const menu=get('menu');
+    function updateMenu(){
+      const open=menu.getAttribute('aria-expanded')==='true';
+      const label=menu.querySelector('.reader-menu-label');
+      const cn=label.querySelector('.lang-zh-only') || label;
+      cn.textContent=open?'收起目录':'展开目录';
+      menu.setAttribute('aria-label',cn.textContent+(open?' · Hide contents':' · Show contents'));
+    }
+    new MutationObserver(updateMenu).observe(menu,{attributes:true,attributeFilter:['aria-expanded']});
+    updateMenu();
+    const dock=get('ocean-settings-toggle'), panel=get('ocean-settings-panel');
+    const grip=panel.querySelector('.ocean-panel-heading');
+    const close=document.createElement('button');
+    close.type='button';
+    close.className='reader-close';
+    close.textContent='×';
+    close.setAttribute('aria-label','关闭设置 · Close settings');
+    close.addEventListener('click',()=>{dock.click();dock.focus({preventScroll:true});});
+    grip.lastElementChild.replaceWith(close);
+    // Quick swipes from the title dismiss the lower floating panel. The sliders keep their own gestures.
+    let touch;
+    grip.addEventListener('pointerdown',e=>{
+      if(!e.isPrimary || e.button!==0 || e.target.closest('button')) return;
+      const transform=getComputedStyle(panel).transform;
+      const y=transform==='none'?0:new DOMMatrixReadOnly(transform).m42;
+      panel.getAnimations().forEach(a=>a.cancel());
+      touch={start:e.clientY-y,id:e.pointerId,prev:e.clientY,time:e.timeStamp,velocity:0};
+      grip.setPointerCapture(e.pointerId);
+    });
+    grip.addEventListener('pointermove',e=>{
+      if(touch?.id!==e.pointerId) return;
+      const dy=e.clientY-touch.start;
+      touch.velocity=(e.clientY-touch.prev)/Math.max(8,e.timeStamp-touch.time);
+      touch.prev=e.clientY;touch.time=e.timeStamp;
+      if(!reduced.matches) panel.style.transform='translateY('+(dy<0?dy*.14:dy)+'px)';
+    });
+    function finish(e){
+      if(touch?.id!==e.pointerId) return;
+      const dy=e.clientY-touch.start;
+      const speed=e.timeStamp-touch.time<70?touch.velocity:0;
+      touch=null;
+      const offset=panel.style.transform;
+      panel.style.transform='';
+      if(e.type==='pointerup' && dy>12 && dy+speed*100>85) close.click();
+      else if(offset && !reduced.matches) panel.animate([{transform:offset},{transform:'translateY(0)'}],{duration:200,easing:'cubic-bezier(.23,1,.32,1)'});
+    }
+    for(const t of ['pointerup','pointercancel','lostpointercapture']) grip.addEventListener(t,finish);
+    document.addEventListener('click',e=>{
+      const cell=e.target.closest('[data-cell]');
+      if(!cell || reduced.matches || !e.detail) return;
+      requestAnimationFrame(()=>{
+        const item=get('kmap-grid').querySelector('[data-cell="'+cell.dataset.cell+'"] strong');
+        item?.animate([{transform:'scale(.9)',opacity:.6},{transform:'scale(1.14)',offset:.45},{transform:'scale(1)'}],{duration:175,easing:'ease-out'});
+      });
+    },true);
+  }
+  document.addEventListener('DOMContentLoaded',()=>{
+    document.querySelectorAll('input[type=range]').forEach(slider);
+    languageRail(document.querySelector('.language-switch'));
+    feedback();
+  },{once:true});
+})();
+</script>
 </body>
 </html>
