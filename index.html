@@ -2380,13 +2380,12 @@ html[data-theme="dark"] .mcq-item {
   .reader-slider>span, .reader-thumb { position:absolute; pointer-events:none; }
   .reader-rail {
     top:calc(50% - 2px); left:0; right:0; height:4px;
-    border-radius:2px; background:var(--rail);
+    border-radius:2px; background:var(--rail); overflow:hidden;
   }
-  .reader-rail::before {
-    content:''; position:absolute; inset:0 auto 0 0; width:13px;
-    background:var(--navy); border-radius:2px 0 0 2px;
+  .reader-fill {
+    display:block; height:100%; background:var(--navy);
+    width:calc(13px + (100% - 26px) * var(--p, 0));
   }
-  .reader-fill { display:block; height:100%; margin:0 13px; background:var(--navy); transform-origin:left; }
   .reader-run { top:50%; left:13px; right:13px; }
   .reader-thumb {
     top:-8px; margin-left:-8px; width:16px; height:16px;
@@ -2424,25 +2423,6 @@ html[data-theme="dark"] .mcq-item {
   .reader-slider:has(:focus-visible) .reader-thumb {
     outline:2px solid var(--burgundy); outline-offset:3px;
   }
-  #ocean-settings-panel {
-    border-radius:7px; transform-origin:94% bottom;
-    -webkit-backdrop-filter:blur(15px) saturate(115%); backdrop-filter:blur(15px) saturate(115%);
-    box-shadow:inset 0 1px 1px #fffe, 0 2px 6px #201a1012, 0 15px 42px #1a1f2e26;
-  }
-  html[data-theme=dark] #ocean-settings-panel {
-    box-shadow:inset 0 1px 1px #fff2, 0 2px 6px #0002, 0 18px 45px #0006;
-  }
-  .ocean-panel-heading {
-    cursor:grab; touch-action:none; -webkit-user-select:none; user-select:none;
-  }
-  .ocean-panel-heading:active { cursor:grabbing; }
-  .ocean-icon-btn svg { pointer-events:none; }
-  .ocean-panel-heading .reader-close {
-    border:0; background:none; color:var(--ink-soft); cursor:pointer;
-    margin:-7px -8px -7px 0; padding:0; width:36px; height:36px;
-    font:normal 21px/1 var(--font-serif);
-  }
-  .ocean-panel-heading .reader-close:hover { color:var(--burgundy); }
   .mcq-opt:has(:checked) { border-color:var(--navy); }
   .mcq-opt, .rubric label { transition:background-color 120ms ease-out; }
   .mcq-opt:has(:checked), .rubric label:has(:checked) { background-color:var(--navy-soft); }
@@ -2477,6 +2457,187 @@ html[data-theme="dark"] .mcq-item {
 }
 @media print {
   .reader-lens, .reader-slider>span, .reader-close { display:none !important; }
+}
+/* Material and motion are confined to the Ocean controls. */
+@media screen {
+  .ocean-bottom-bar { z-index:105; }
+  .ocean-controls {
+    --frost:rgba(255,252,243,.81);
+    --menu-paper:rgba(255,253,247,.91);
+    --lip:rgba(255,255,255,.96);
+    --hair:rgba(83,65,33,.13);
+    --well:rgba(48,40,23,.049);
+    --face:rgba(255,255,255,.56);
+    --faint:rgba(30,58,95,.085);
+    --tint:#1e3a5f;
+    --sub:#645c50;
+    --water-shadow:0 13px 36px -8px #40321c33,0 3px 9px #26211a0d;
+    --rim:inset 0 1px 0 var(--lip),inset 0 -1px 1px #ffffff42,0 0 0 .65px var(--hair);
+    --snap:cubic-bezier(.2,.8,.2,1);
+  }
+  html[data-theme=dark] .ocean-controls {
+    --frost:rgba(17,31,45,.82);
+    --menu-paper:rgba(21,36,51,.94);
+    --lip:rgba(232,245,255,.22);
+    --hair:rgba(209,226,245,.11);
+    --face:rgba(226,237,255,.078);
+    --well:rgba(12,21,34,.34);
+    --faint:rgba(157,200,248,.14);
+    --tint:#a4caee;
+    --sub:#b3c3cf;
+    --water-shadow:0 18px 45px -7px #030a13aa,0 2px 8px #0003;
+    --rim:inset 0 1px 0 var(--lip),inset 0 -1px 1px #ffffff0a,0 0 0 .65px var(--hair);
+  }
+  #ocean-settings-panel, .ocean-controls .water-list {
+    border:0; color:var(--ink); box-shadow:var(--rim),var(--water-shadow);
+    background:linear-gradient(140deg,var(--face),transparent 44%),var(--frost);
+    backdrop-filter:blur(24px) saturate(132%);
+    -webkit-backdrop-filter:blur(24px) saturate(132%);
+    overscroll-behavior:contain; scrollbar-width:thin;
+    scrollbar-color:var(--hair) transparent;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #ocean-settings-panel {
+    animation:none; width:min(312px,calc(100vw - 24px));
+    bottom:48px; border-radius:22px; padding:18px 20px 17px;
+    transform-origin:calc(100% - 18px) calc(100% + 24px);
+    max-height:calc(100dvh - max(90px, 72px + env(safe-area-inset-bottom)));
+    isolation:isolate;
+  }
+  #ocean-settings-panel[hidden].folding { display:block!important; }
+  .ocean-controls .folding, .ocean-controls .folding * { pointer-events:none!important; }
+  #ocean-settings-toggle[aria-expanded=true] { color:var(--tint); background:var(--faint); }
+  .ocean-panel-heading {
+    display:flex; gap:8px; font:700 17px/26px var(--font-serif);
+    margin:0 0 16px; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none;
+  }
+  .ocean-panel-heading:active { cursor:grabbing; }
+  .ocean-icon-btn svg, .ocean-panel-heading svg, .ocean-actions button svg { pointer-events:none; }
+  .ocean-panel-heading .waves { color:var(--tint); width:21px; height:21px; }
+  .ocean-panel-heading .reader-close {
+    flex-shrink:0; margin:0 -3px 0 auto; width:26px; height:26px; position:relative;
+    background:var(--faint); border:0; border-radius:50%; color:var(--ink-soft);
+    display:grid; place-items:center; padding:0; cursor:pointer;
+    transition:transform 140ms var(--snap),background-color 140ms;
+  }
+  .reader-close::after { content:''; position:absolute; inset:-7px; }
+  .ocean-panel-heading .reader-close:active { transform:scale(.9); }
+  .ocean-setting-label { margin:13px 0 6px; font:600 13px/1.5 var(--font-serif); color:var(--ink-soft); }
+  .ocean-setting-label span { display:none; }
+  .ocean-mode-description, .ocean-panel-footnote { font-size:11.5px; color:var(--sub); line-height:1.55; }
+  .ocean-mode-description { min-height:0; margin:7px 0 0; }
+  .ocean-panel-footnote { margin:14px 0 0; padding-top:11px; border-top:1px solid var(--hair); }
+  .ocean-controls select.ocean-select[hidden], .water-list[hidden] { display:none!important; }
+  .water-select, #ocean-settings-panel .ocean-actions button {
+    display:flex; align-items:center; padding:0 12px; gap:8px;
+    background:var(--face); color:var(--ink); border:0; border-radius:11px;
+    height:39px; font:400 14px/1.2 var(--font-serif);
+    box-shadow:var(--rim),0 2px 3px #11182309;
+    cursor:pointer;
+    transition:transform 155ms var(--snap), background-color 155ms, box-shadow 155ms;
+  }
+  .water-select { width:100%; justify-content:space-between; text-align:left; }
+  .water-select svg { color:var(--sub); flex-shrink:0; transition:transform .2s var(--snap); }
+  .water-select[aria-expanded=true] svg { transform:rotate(180deg); color:var(--tint); }
+  .water-select[aria-expanded=true] { box-shadow:var(--rim),0 0 0 2px var(--faint); background:var(--faint); }
+  .water-select:active, #ocean-settings-panel .ocean-actions button:active { transform:scale(.975); }
+  .ocean-actions { margin-top:12px; gap:10px; }
+  #ocean-settings-panel .ocean-actions button { color:var(--tint); font-size:13px; font-weight:600; height:37px; }
+  .ocean-actions svg { height:16px; width:16px; }
+  .ocean-controls .water-list {
+    position:absolute; z-index:4; border-radius:16px;
+    background:var(--menu-paper); padding:5px; pointer-events:auto;
+    overflow:auto; touch-action:pan-y; color:var(--ink);
+    transform-origin:50% -16px;
+  }
+  .water-list.above { transform-origin:50% calc(100% + 16px); }
+  .water-list [role=option] {
+    display:flex; align-items:center; min-height:37px; gap:8px;
+    padding:6px 9px; border-radius:11px; cursor:pointer;
+    font:400 13.5px/1.35 var(--font-serif); user-select:none; -webkit-user-select:none;
+    transition:background-color .1s ease-out, transform .13s var(--snap);
+  }
+  .water-list [role=option] svg { opacity:0; flex:none; color:var(--tint); }
+  .water-list [aria-selected=true] { font-weight:700; color:var(--tint); }
+  .water-list [aria-selected=true] svg { opacity:1; }
+  .water-list [role=option].hot { background:var(--faint); }
+  .water-list [role=option]:active { transform:scale(.98); }
+  .water-list .water-group {
+    margin:5px 7px 1px; padding:7px 0 3px 6px;
+    border-top:1px solid var(--hair); color:var(--sub); font:600 11px/1.4 var(--font-serif);
+  }
+  @media (hover:hover) and (pointer:fine) {
+    .water-select:hover, #ocean-settings-panel .ocean-actions button:hover,
+    .ocean-panel-heading .reader-close:hover { background:var(--faint); }
+  }
+  .water-bridge {
+    position:absolute; z-index:3; pointer-events:none; opacity:0;
+    width:116px; height:13px; background:var(--menu-paper);
+    mask-image:radial-gradient(ellipse 21% 58% at 0 50%,transparent 90%,black 100%),
+               radial-gradient(ellipse 21% 58% at 100% 50%,transparent 90%,black 100%);
+    mask-composite:intersect;
+  }
+  .water-list { scroll-snap-type:y proximity; scroll-padding:5px; }
+  .water-list [role=option] { scroll-snap-align:start; }
+  .ocean-bottom-bar:has(#ocean-settings-toggle[aria-expanded=true]) .ocean-toast {
+    visibility:hidden;
+  }
+  .ocean-panel-footnote.responding { color:var(--tint); }
+  #ocean-settings-panel .ocean-setting-label:has(output) { margin:17px 0 0; }
+  #ocean-settings-panel .reader-slider { height:34px; }
+  #ocean-settings-panel .reader-rail {
+    top:calc(50% - 3px); height:6px; background:var(--rail); border-radius:5px;
+    transition:transform .16s var(--snap);
+  }
+  #ocean-settings-panel .reader-thumb {
+    top:-9px; width:28px; height:18px; margin-left:-14px;
+    border-radius:20px; border:0; background:none;
+    box-shadow:0 2px 5px #0b142327,0 0 0 .65px #15213724,inset 0 .9px 1px white,inset 0 -1px 1px #fff9;
+    transition:transform 240ms cubic-bezier(.2,1.44,.36,1),scale 85ms ease-out;
+  }
+  #ocean-settings-panel .reader-thumb::after, #ocean-settings-panel .reader-thumb::before {
+    content:''; position:absolute; inset:0; border-radius:inherit;
+    transform:none; backdrop-filter:none; -webkit-backdrop-filter:none;
+    transition:opacity 145ms ease-out;
+  }
+  #ocean-settings-panel .reader-thumb::after {
+    background:linear-gradient(#fff,#fffdf8 52%,#f8f6f0);
+    box-shadow:inset 0 1px 1px #fff,inset 0 -1px .7px #0002; opacity:1;
+  }
+  #ocean-settings-panel .reader-thumb::before {
+    opacity:0;
+    /* Enlarge the track in the centre and return it to its original height at the rim. */
+    background:
+      radial-gradient(65% 55% at 36% 0,#fff9,transparent 76%),
+      radial-gradient(62% 40% at 68% 100%,#fff8,transparent),
+      linear-gradient(106deg,#fff5,transparent 27%,transparent 72%,#fff5),
+      linear-gradient(90deg,var(--navy) 50%,var(--rail) 50%) center/100% 49% no-repeat,
+      #ffffff30;
+    box-shadow:inset 0 0 2px 1px #fffc,inset 0 0 0 1.1px #fff7,inset 0 -2px 4px #28344433;
+  }
+  #ocean-settings-panel .held .reader-thumb { transform:scale(1.48,1.4); }
+  #ocean-settings-panel .held .reader-thumb::after { opacity:0; }
+  #ocean-settings-panel .held .reader-thumb::before { opacity:1; }
+  #ocean-settings-panel .held .reader-rail { transform:scaleY(1.16); }
+  #ocean-settings-panel .reader-value {
+    color:var(--tint); font:600 12px/1.5 var(--font-mono);
+    transform-origin:right; transition:transform 180ms var(--snap), color 140ms;
+  }
+  #ocean-settings-panel .reader-value.value-active {
+    background:none; box-shadow:none; color:var(--tint); transform:scale(1.13);
+  }
+  @media (pointer:coarse) {
+    #ocean-settings-panel .reader-slider { height:40px; }
+    .water-list [role=option], .water-select { min-height:42px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .ocean-controls *, .ocean-controls *::after, .ocean-controls *::before { transition:none!important; }
+    #ocean-settings-panel .held .reader-thumb, #ocean-settings-panel .reader-value.value-active { transform:none; }
+  }
+  @media (prefers-reduced-transparency:reduce), (forced-colors:active) {
+    .ocean-controls .water-list, #ocean-settings-panel { background:var(--paper); backdrop-filter:none; }
+    #ocean-settings-panel .held .reader-thumb::after { opacity:1; }
+  }
 }
 </style>
 </head>
@@ -17771,7 +17932,7 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
       const now = performance.now();
       // Keep the thumb centred on the browser's 26px native thumb at both endpoints.
       thumb.style.left = ratio*100+'%';
-      fill.style.transform = 'scaleX('+ratio+')';
+      fill.style.setProperty('--p', String(ratio));
 
       if (box.classList.contains('held') && !reduced.matches) {
         const speed = Math.min(1, Math.abs(ratio-lastRatio)*350 / Math.max(12,now-lastTime));
@@ -17917,6 +18078,247 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
     for(const t of ['pointerup','pointercancel','lostpointercapture']) group.addEventListener(t,finish);
   }
 
+  function symbol(paths, size=16) {
+    return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths+'"/></svg>';
+  }
+
+  // The engine owns the hidden attribute. Keep the outgoing surface painted until it
+  // has folded away, without keeping it interactive or changing the engine's state.
+  function floatAtButton(panel, dock) {
+    let motion;
+    const folded='translateY(23px) scale(.63,.47)';
+    const resting='translateY(0px) scale(1,1)';
+    const opening=[
+      {transform:folded,opacity:0,easing:'cubic-bezier(.19,.82,.26,1)'},
+      {transform:'translateY(-1px) scale(1.006,1.009)',opacity:1,offset:.68,easing:'ease-out'},
+      {transform:resting,opacity:1}
+    ];
+    const closeFrame={transform:'translateY(16px) scale(.8,.74)',opacity:0};
+    function run() {
+      const show=!panel.hidden;
+      const active=motion?.playState==='running';
+      if(!show && !reduced.matches) panel.classList.add('folding');
+      const css=getComputedStyle(panel);
+      const from={opacity:css.opacity,transform:css.transform};
+      motion?.cancel();
+      panel.classList.remove('folding');
+      if(reduced.matches) return;
+      const frames=show ? opening.slice() : [{transform:resting,opacity:1},closeFrame];
+      if(active) frames[0]=from;
+      if(!show && panel.dataset.swipeFrom) {
+        frames[0]={opacity:1,transform:panel.dataset.swipeFrom};
+        delete panel.dataset.swipeFrom;
+      }
+      if(!show) panel.classList.add('folding');
+      motion=panel.animate(frames,{duration:show?285:155,easing:show?'linear':'cubic-bezier(.3,0,.6,1)'});
+      motion.onfinish=e=>{if(motion===e.target) panel.classList.remove('folding');};
+      if(show) dock.animate([{transform:'scale(.88)'},{transform:'scale(1.03)',offset:.65},{transform:'scale(1)'}],{duration:235,easing:'ease-out'});
+    }
+    // aria-expanded is also written when unrelated page clicks close an already closed panel.
+    let wasHidden=panel.hidden;
+    new MutationObserver(()=>{
+      if(wasHidden!==panel.hidden) { wasHidden=panel.hidden; run(); }
+    }).observe(panel,{attributes:true,attributeFilter:['hidden']});
+  }
+
+  function oceanMenus(panel) {
+    const host=panel.parentElement;
+    const list=document.createElement('div');
+    list.id='ocean-options';
+    list.hidden=true;
+    list.className='water-list';
+    list.setAttribute('role','listbox');
+    host.append(list);
+    const tick=symbol('M4.5 12.5 9.5 17.5 19.5 6.5',15);
+    let current=null, hot=0, flight, prefix='', prefixTime=0;
+    const items=()=>[...list.querySelectorAll('[role=option]')];
+
+    function place() {
+      if(!current) return;
+      // Anchor in layout coordinates even if the panel is still springing open.
+      const b=current.button, base=host.getBoundingClientRect();
+      const top=panel.offsetTop+b.offsetTop-panel.scrollTop;
+      const bottom=top+b.offsetHeight;
+      const below=innerHeight-base.top-bottom-20, above=top+base.top-20;
+      list.style.width=b.offsetWidth+'px';
+      const up=below<Math.min(323,list.scrollHeight) && above>below;
+      const room=Math.min(323,Math.max(96,up?above:below));
+      list.classList.toggle('above',up);
+      const ends=items().map(row=>row.offsetTop+row.offsetHeight+5).filter(y=>y<=room);
+      list.style.maxHeight=(ends.at(-1)||room)+'px';
+      list.style.left=panel.offsetLeft+b.offsetLeft+'px';
+      list.style.top=(up ? top-9-list.offsetHeight : bottom+9)+'px';
+    }
+    // Let the selected surface separate from the button before the gap opens up.
+    const bridge=document.createElement('span');
+    bridge.className='water-bridge';
+    bridge.setAttribute('aria-hidden','true');
+    host.append(bridge);
+    function join(reverse=false) {
+      if(reduced.matches) return;
+      const up=list.classList.contains('above');
+      bridge.style.left=(list.offsetLeft+list.offsetWidth/2)+'px';
+      bridge.style.top=(up?list.offsetTop+list.offsetHeight-2:list.offsetTop-11)+'px';
+      bridge.getAnimations().forEach(a=>a.cancel());
+      bridge.animate([
+        {transform:'translateX(-50%) scaleX(1)',opacity:.92},
+        {transform:'translateX(-50%) scaleX(.38)',opacity:.87,offset:.68},
+        {transform:'translateX(-50%) scaleX(.07)',opacity:0}
+      ],{duration:reverse?118:165,direction:reverse?'reverse':'normal',easing:'ease-out'});
+    }
+    function highlight(i,scroll=true) {
+      const rows=items();
+      hot=clamp(i,0,rows.length-1);
+      rows.forEach((row,n)=>row.classList.toggle('hot',n===hot));
+      const row=rows[hot];
+      current.button.setAttribute('aria-activedescendant',row.id);
+      if(!scroll) return;
+      const y=row.offsetTop;
+      if(y<list.scrollTop) list.scrollTop=y-4;
+      if(y+row.offsetHeight>list.scrollTop+list.clientHeight) list.scrollTop=y+row.offsetHeight-list.clientHeight+4;
+    }
+    function close(restore=false,instant=false) {
+      if(!current) return;
+      const {button}=current;
+      current=null;
+      button.setAttribute('aria-expanded','false');
+      button.removeAttribute('aria-activedescendant');
+      if(restore && !panel.hidden) button.focus({preventScroll:true});
+      flight?.cancel();
+      list.setAttribute('aria-hidden','true');
+      if(instant || reduced.matches) { list.hidden=true; return; }
+      const amount=list.classList.contains('above') ? 8 : -8;
+      list.classList.add('folding');
+      join(true);
+      flight=list.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY('+amount+'px) scale(.97,.91)'}],{duration:130,easing:'ease-out'});
+      flight.onfinish=()=>{if(!current) list.hidden=true;};
+    }
+    function commit(i) {
+      const {select,button}=current;
+      select.selectedIndex=i;
+      select.dispatchEvent(new Event('input',{bubbles:true}));
+      select.dispatchEvent(new Event('change',{bubbles:true}));
+      items().forEach((r,n)=>r.setAttribute('aria-selected',String(n===i)));
+      if(!reduced.matches) button.firstChild.animate([{opacity:.45,transform:'translateY(2px)'},{opacity:1,transform:'none'}],{duration:175,easing:'ease-out'});
+      close(true);
+    }
+    function open(entry) {
+      if(current) close(false,true);
+      flight?.cancel();
+      current=entry;
+      prefix='';
+      const {select,button,label}=entry;
+      list.classList.remove('folding');
+      list.removeAttribute('aria-hidden');
+      list.setAttribute('aria-label',label);
+      list.replaceChildren();
+      let group;
+      Array.from(select.options).forEach((opt,i)=>{
+        const parent=opt.parentElement;
+        if(parent.tagName==='OPTGROUP' && parent!==group) {
+          group=parent;
+          const section=document.createElement('div');
+          section.className='water-group';
+          section.setAttribute('role','presentation');
+          section.textContent=parent.label;
+          list.append(section);
+        }
+        const row=document.createElement('div');
+        row.id='ocean-opt-'+i;
+        row.dataset.index=i;
+        row.setAttribute('role','option');
+        row.setAttribute('aria-selected',String(opt.selected));
+        row.innerHTML=tick;
+        row.append(opt.textContent);
+        list.append(row);
+      });
+      button.setAttribute('aria-expanded','true');
+      button.focus({preventScroll:true});
+      list.hidden=false;
+      list.scrollTop=0;
+      place();
+      highlight(select.selectedIndex);
+      if(reduced.matches) return;
+      join();
+      const dy=list.classList.contains('above')?1:-1;
+      flight=list.animate([
+        {transform:'translateY('+dy*17+'px) scale(.92,.69)',opacity:0,easing:'cubic-bezier(.2,.86,.28,1)'},
+        {transform:'translateY('+(-dy)+'px) scale(1.006,1.01)',opacity:1,offset:.74,easing:'ease-out'},
+        {transform:'none',opacity:1}
+      ],{duration:240});
+    }
+    for(const select of panel.querySelectorAll('.ocean-select')) {
+      const caption=select.labels[0];
+      const label=caption.firstChild.textContent.trim();
+      const button=document.createElement('button');
+      button.type='button';
+      button.id=select.id+'-choice';
+      button.className='water-select';
+      button.setAttribute('role','combobox');
+      button.setAttribute('aria-controls',list.id);
+      button.setAttribute('aria-haspopup','listbox');
+      button.setAttribute('aria-expanded','false');
+      button.innerHTML='<span></span>'+symbol('M6 9 12 15 18 9');
+      const sync=()=>{
+        const value=select.selectedOptions[0].textContent;
+        button.firstChild.textContent=value;
+        button.setAttribute('aria-label',label+' · '+value);
+      };
+      sync();
+      select.after(button);
+      select.hidden=true;
+      caption.htmlFor=button.id;
+      const entry={button,select,label};
+      select.addEventListener('change',sync);
+      if(select.id==='ocean-render-mode') get('ocean-style-toggle').addEventListener('click',sync);
+      button.addEventListener('click',()=>current===entry?close(true):open(entry));
+      button.addEventListener('keydown',e=>{
+        if(e.key==='Tab') {close();return;}
+        if(e.altKey || e.metaKey || e.ctrlKey) return;
+        if(e.key===' ' || e.key==='Enter') {
+          e.preventDefault();
+          if(current===entry) commit(hot); else open(entry);
+          return;
+        }
+        const nav=['ArrowDown','ArrowUp','Home','End'];
+        if(!nav.includes(e.key) && e.key.length!==1) return;
+        e.preventDefault();
+        const active=current===entry;
+        if(!active) open(entry);
+        if(e.key==='ArrowDown' || e.key==='ArrowUp') {
+          if(active) highlight(hot+(e.key==='ArrowDown'?1:-1));
+        } else if(e.key==='Home' || e.key==='End') {
+          highlight(e.key==='Home'?0:select.options.length-1);
+        } else {
+          prefix=(e.timeStamp-prefixTime<650?prefix:'')+e.key.toLowerCase();
+          prefixTime=e.timeStamp;
+          const i=Array.from(select.options).findIndex(o=>o.textContent.toLowerCase().includes(prefix));
+          if(i>=0) highlight(i);
+        }
+      });
+    }
+    list.addEventListener('pointermove',e=>{
+      const row=e.target.closest('[role=option]');
+      if(current && row && e.pointerType==='mouse' && hot!==+row.dataset.index) highlight(+row.dataset.index,false);
+    });
+    list.addEventListener('mousedown',e=>e.preventDefault());
+    list.addEventListener('click',e=>{
+      const row=e.target.closest('[role=option]');
+      if(current && row) commit(+row.dataset.index);
+    });
+    document.addEventListener('pointerdown',e=>{
+      if(current && !current.button.contains(e.target) && !list.contains(e.target)) close();
+    },true);
+    document.addEventListener('keydown',e=>{
+      if(current && e.key==='Escape') {
+        e.stopPropagation(); e.preventDefault(); close(true);
+      }
+    },true);
+    panel.addEventListener('scroll',()=>close(false,true),{passive:true});
+    window.addEventListener('resize',place);
+    new MutationObserver(()=>{if(panel.hidden) close(false,true);}).observe(panel,{attributes:true,attributeFilter:['hidden']});
+  }
+
   function feedback() {
     const menu=get('menu');
     function updateMenu(){
@@ -17933,10 +18335,25 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
     const close=document.createElement('button');
     close.type='button';
     close.className='reader-close';
-    close.textContent='×';
+    close.innerHTML=symbol('M6 6 18 18 M18 6 6 18',14);
     close.setAttribute('aria-label','关闭设置 · Close settings');
     close.addEventListener('click',()=>{dock.click();dock.focus({preventScroll:true});});
     grip.lastElementChild.replaceWith(close);
+    grip.insertAdjacentHTML('afterbegin',symbol('M2 6 Q4.5 3.5 7 6 T12 6 T17 6 T22 6 M2 12 Q4.5 9.5 7 12 T12 12 T17 12 T22 12 M2 18 Q4.5 15.5 7 18 T12 18 T17 18 T22 18',21));
+    grip.firstElementChild.classList.add('waves');
+    floatAtButton(panel,dock);
+    oceanMenus(panel);
+    // The dock's original live message sits behind the open panel. Mirror it inside.
+    const status=get('ocean-status'), note=panel.querySelector('.ocean-panel-footnote');
+    const credit=note.textContent;
+    new MutationObserver(()=>{
+      const active=status.classList.contains('visible');
+      if(active && !note.classList.contains('responding')) note.style.minHeight=note.offsetHeight+'px';
+      if(!active) note.style.minHeight='';
+      note.classList.toggle('responding',active);
+      note.textContent=active?status.textContent:credit;
+      if(!reduced.matches && !panel.hidden) note.animate([{opacity:.4},{opacity:1}],{duration:160});
+    }).observe(status,{childList:true,attributes:true,attributeFilter:['class']});
     // Quick swipes from the title dismiss the lower floating panel. The sliders keep their own gestures.
     let touch;
     grip.addEventListener('pointerdown',e=>{
@@ -17961,7 +18378,10 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
       touch=null;
       const offset=panel.style.transform;
       panel.style.transform='';
-      if(e.type==='pointerup' && dy>12 && dy+speed*100>85) close.click();
+      if(e.type==='pointerup' && dy>12 && dy+speed*100>85) {
+        if(offset) panel.dataset.swipeFrom=offset;
+        close.click();
+      }
       else if(offset && !reduced.matches) panel.animate([{transform:offset},{transform:'translateY(0)'}],{duration:200,easing:'cubic-bezier(.23,1,.32,1)'});
     }
     for(const t of ['pointerup','pointercancel','lostpointercapture']) grip.addEventListener(t,finish);
