@@ -2369,8 +2369,8 @@ html[data-theme="dark"] .mcq-item {
     box-shadow:inset 0 0 0 2px #8b2635;
   }
 
-  /* Native input remains in charge of mouse, touch, keys and step rounding.
-     Keep the original navy dot at rest. Surface and readout expand only during a drag. */
+  /* Two equally long runs put the colour boundary exactly under the thumb.
+     Position is never eased, only the shape responds to the gesture. */
   .reader-slider {
     position:relative; display:block; width:100%; height:30px;
     min-width:0; overflow:visible; --rail:rgba(80,70,54,.18);
@@ -2383,10 +2383,15 @@ html[data-theme="dark"] .mcq-item {
     border-radius:2px; background:var(--rail); overflow:hidden;
   }
   .reader-fill {
-    display:block; height:100%; background:var(--navy);
-    width:calc(13px + (100% - 26px) * var(--p, 0));
+    position:relative; display:block; margin-inline:13px; height:100%;
+  }
+  .reader-fill::before {
+    content:''; position:absolute; inset:0 100% 0 auto;
+    width:calc(100% + 13px); background:var(--navy);
   }
   .reader-run { top:50%; left:13px; right:13px; }
+  .held .reader-run, .held .reader-fill { will-change:transform; }
+  .tuning-paper :is(.card,.chapter-tile,.nav-link,.viz-btn) { transition:none; }
   .reader-thumb {
     top:-8px; margin-left:-8px; width:16px; height:16px;
     background:var(--navy); border-radius:50%;
@@ -2433,12 +2438,202 @@ html[data-theme="dark"] .mcq-item {
   .topbar .tools, .topbar .searchbox, .topbar .searchbox input { min-width:0; }
   .viz-workbench { scroll-margin-top:calc(var(--topbar-h) + 16px); }
 }
+
+/* The page stays put. Reveal the complete contents panel down from the menu button. */
+@media screen {
+  body .main { margin-left:0; }
+  body > #sidebar { visibility:hidden; }
+  .topbar #menu { border-radius:10px; min-height:34px; }
+  .topbar #menu[aria-expanded=true] {
+    background:rgba(255,255,255,.105); border-color:rgba(255,255,255,.15);
+  }
+  .reader-menu-icon { display:grid; place-items:center; }
+  .topbar .reader-menu-label { display:inline; }
+  .topbar #print svg { display:none; }
+  #scrim {
+    display:block; z-index:106; background:rgba(21,31,45,.105);
+    transition:opacity 200ms var(--ease-out),visibility 0s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #scrim[hidden] {
+    opacity:0; visibility:hidden; pointer-events:none;
+    transition:opacity 200ms ease,visibility 0s 200ms;
+  }
+  .reader-directory {
+    --edge:14px;
+    --base:max(var(--edge),env(safe-area-inset-bottom));
+    --height:calc(100vh - var(--topbar-h) - var(--edge) - var(--base));
+    --glass:rgba(247,242,227,.56);
+    --head:#f5f1e6;
+    --lip:rgba(255,255,255,.85);
+    --hair:rgba(76,62,35,.14);
+    --wash:rgba(73,61,37,.06);
+    --active:rgba(255,254,248,.68);
+    --shade:rgba(66,53,32,.21);
+    --muted:#655e51;
+    --rail-ink:#294a6b;
+    position:fixed; z-index:107;
+    top:calc(var(--topbar-h) + var(--edge)); left:max(var(--edge),env(safe-area-inset-left));
+    width:min(306px,calc(100vw - var(--edge) * 2 - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    height:0; overflow:hidden; overflow:clip; contain:layout;
+    border-radius:21px; visibility:hidden; opacity:0; pointer-events:none;
+    background:linear-gradient(130deg,var(--active),transparent 31%),var(--glass);
+    backdrop-filter:blur(16px) saturate(145%); -webkit-backdrop-filter:blur(16px) saturate(145%);
+    box-shadow:0 18px 44px -9px var(--shade),0 4px 12px #1015220e,0 0 0 .7px var(--hair);
+    transition:height 265ms cubic-bezier(.46,0,.27,1),opacity 115ms ease 135ms,visibility 0s 265ms;
+  }
+  @supports (height:100dvh) {
+    .reader-directory { --height:calc(100dvh - var(--topbar-h) - var(--edge) - var(--base)); }
+  }
+  .reader-directory::after {
+    content:''; position:absolute; inset:0; border-radius:inherit; z-index:3; pointer-events:none;
+    box-shadow:inset 0 0 0 1px var(--lip),inset 0 1px 1px var(--lip);
+  }
+  .directory-open .reader-directory {
+    height:var(--height); opacity:1; visibility:visible; pointer-events:auto;
+    transition:height 365ms cubic-bezier(.27,.65,.24,1),opacity 110ms ease-out,visibility 0s;
+  }
+  html[data-theme=dark] .reader-directory {
+    --glass:rgba(13,28,43,.60); --head:#122334;
+    --lip:rgba(218,242,255,.16); --hair:rgba(176,215,245,.15);
+    --wash:rgba(203,230,255,.08); --active:rgba(158,206,245,.115);
+    --shade:rgba(0,5,13,.57); --muted:#a7bdcd; --rail-ink:#a4ccef;
+  }
+  html[data-theme=dark] #scrim { background:rgba(2,8,15,.24); }
+  .reader-directory #sidebar {
+    position:absolute; inset:0 0 auto; height:var(--height); width:100%;
+    transform:none; transition:none; background:transparent; border:0;
+    backdrop-filter:none; -webkit-backdrop-filter:none;
+    overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain;
+    mask-image:linear-gradient(black calc(100% - 16px),transparent);
+  }
+  .reader-directory .reader-sidebar-heading {
+    flex:none; padding:13px 14px 13px 19px;
+    background:linear-gradient(120deg,var(--active),transparent),var(--head);
+    border-bottom-color:var(--hair);
+  }
+  .reader-directory .sidebar-label { color:var(--ink-soft); letter-spacing:1.7px; }
+  .reader-directory .sidebar-label span { color:var(--muted); letter-spacing:1px; }
+  #sidebar #sidebar-close {
+    position:relative; flex:none; display:grid; place-items:center;
+    width:28px; height:28px; padding:0!important; border-radius:50%; border:0;
+    color:var(--ink-soft); background:var(--wash); transition:transform .16s var(--ease-out),background-color .16s;
+  }
+  #sidebar-close::after { content:''; position:absolute; inset:-7px; }
+  #sidebar-close:active { transform:scale(.91); }
+  .reader-directory nav { padding:9px 20px 10px 9px; }
+  .reader-directory .sidebar-group-title {
+    padding:14px 6px 7px 10px; margin:4px 2px 6px; letter-spacing:1.3px;
+    border-bottom-color:var(--hair);
+  }
+  .reader-directory .nav-link {
+    position:relative; border-left:0; padding:10px 10px 10px 12px; gap:8px;
+    border-radius:12px; overflow-wrap:anywhere;
+  }
+  .reader-directory .nav-link b { min-width:24px; }
+  .reader-directory .nav-link > span { text-wrap:pretty; }
+  .reader-directory .nav-link.sprint-nav { padding:7px 10px 7px 36px; }
+  .reader-directory .nav-link .nav-badge { flex:none; }
+  .reader-directory .nav-link[aria-current=page] {
+    background:var(--active); box-shadow:inset 0 1px var(--lip),0 1px 3px #1521360d;
+  }
+  .reader-directory .nav-link[aria-current=page]::before {
+    content:''; position:absolute; width:3px; left:1px; top:11px; bottom:11px;
+    border-radius:3px; background:var(--burgundy);
+  }
+  .reader-directory .sidebar-bottom { padding-right:26px; border-top-color:var(--hair); }
+  @media (hover:hover) and (pointer:fine) {
+    .reader-directory a.nav-link:not([aria-current]):hover {
+      background:var(--wash); color:var(--navy);
+    }
+    #sidebar #sidebar-close:hover { background:var(--hair); }
+  }
+  /* A wide hit area around the fine rail is reserved along the right edge of each row. */
+  .directory-scrollbar {
+    position:absolute; right:0; top:calc(100% + 11px); width:20px;
+    touch-action:none; cursor:pointer; user-select:none; -webkit-user-select:none;
+    outline:none; -webkit-tap-highlight-color:transparent;
+  }
+  .directory-scrollbar::before, .directory-grip::before, .directory-grip::after {
+    content:''; position:absolute; border-radius:99px;
+  }
+  .directory-scrollbar::before {
+    inset:0 9px; background:var(--hair); opacity:.66;
+    transition:transform 170ms var(--ease-out),opacity .16s;
+  }
+  .directory-grip { display:block; position:relative; cursor:grab; }
+  .directory-grip::before {
+    inset:0 5px; background:var(--rail-ink); opacity:.57; transform:scaleX(.42);
+    box-shadow:inset 1px 0 1px #ffffff38,inset -1px 0 1px #00152e18;
+    transition:transform 210ms cubic-bezier(.2,1.34,.36,1),opacity 150ms ease;
+  }
+  .directory-grip::after {
+    width:5px; height:1px; left:calc(50% - 2.5px); top:50%; background:var(--paper);
+    box-shadow:0 3px var(--paper),0 -3px var(--paper);
+    opacity:0; transition:opacity 120ms;
+  }
+  @media (hover:hover) and (pointer:fine) {
+    .directory-scrollbar:hover::before { transform:scaleX(2); opacity:1; }
+    .directory-scrollbar:hover .directory-grip::before { transform:scaleX(.75); opacity:.84; }
+  }
+  .directory-scrollbar.scrolling:not(:hover,.grabbing) .directory-grip::before { transform:scaleX(.56); opacity:.79; }
+  .directory-scrollbar:focus-visible:not(.grabbing) .directory-grip::before {
+    outline:2px solid var(--burgundy); outline-offset:2px; opacity:1; transform:scaleX(.68); transition:none;
+  }
+  .directory-scrollbar.grabbing, .grabbing .directory-grip { cursor:grabbing; }
+  .directory-scrollbar.grabbing .directory-grip::before {
+    transform:scaleX(1); opacity:1; transition-duration:120ms;
+    box-shadow:inset 1px 0 1px #fff5,inset -1px 0 2px #10284238,0 2px 6px #11284033;
+  }
+  .grabbing .directory-grip::after { opacity:.85; }
+  @media (pointer:coarse) {
+    .directory-scrollbar { width:28px; right:-3px; }
+    .directory-scrollbar::before { inset-inline:13px; }
+    .directory-grip::before { inset-inline:9px; }
+    .reader-directory nav { padding-right:24px; }
+  }
+  @media (forced-colors:none) {
+    .reader-directory #sidebar { scrollbar-width:none; }
+    .reader-directory #sidebar::-webkit-scrollbar { display:none; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    /* The reader's global 0.01ms rule can otherwise defer focus on the close button. */
+    #scrim, .reader-directory, .reader-directory *, .reader-directory *::before,
+    .reader-directory *::after { transition:none!important; }
+  }
+  @media (forced-colors:active), (prefers-reduced-transparency:reduce) {
+    .reader-directory, .reader-directory .reader-sidebar-heading {
+      background:var(--paper); backdrop-filter:none; -webkit-backdrop-filter:none;
+    }
+  }
+  @media (forced-colors:active) {
+    .directory-scrollbar { display:none; }
+    .reader-directory #sidebar { mask-image:none; }
+    .reader-directory { outline:1px solid CanvasText; }
+    .reader-directory .nav-link[aria-current=page] { outline:2px solid Highlight; }
+  }
+}
 @media screen and (max-width:640px) {
+  .reader-directory { --edge:10px; }
+  .topbar #menu { padding:4px 5px; gap:4px; font-size:12px; }
   .topbar { gap:3px 8px; }
   .topbar .tools { display:contents; }
   .language-switch { order:5; margin:2px 0 0; }
   .topbar .searchbox { flex:1 1 52px; min-width:52px; max-width:172px; }
   .topbar .searchbox input { width:100%; }
+}
+@media screen and (max-width:480px), screen and (min-width:641px) and (max-width:740px) {
+  .topbar #print { display:grid; place-items:center; width:31px; height:32px; padding:0; font-size:0; }
+  .topbar #print svg { display:block; }
+  .topbar #print span { display:none!important; }
+}
+@media screen and (min-width:641px) and (max-width:740px) {
+  .topbar { gap:9px; padding-inline:12px; }
+}
+@media screen and (max-width:360px) {
+  .topbar .brand-symbol { display:none; }
+  .topbar .brand { font-size:16px; }
+  .topbar { gap:3px 5px; padding-inline:8px; }
 }
 @media screen and (prefers-reduced-motion:reduce) {
   .reader-slider *, .reader-thumb::after, .reader-value, .mcq-opt, .rubric label, #ocean-settings-panel {
@@ -16372,7 +16567,7 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
  * - Single-chapter focused routing (#hash deep-linking to chapters or individual cards/sections)
  * - Full-text search across all chapters/cards with `/` shortcut and `Escape` reset
  * - Language switching (`zh` | `en` | `compare`) preserving the currently visible card's viewport offset
- * - Sidebar collapse (desktop) & slide-over scrim (mobile <= 960px)
+ * - Floating contents menu shared by desktop and mobile
  * - Automatic KaTeX rendering trigger & `window.print()` support
  */
 (function () {
@@ -16401,44 +16596,40 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
     const scrim = document.getElementById('scrim');
     const sidebar = document.getElementById('sidebar');
     const printBtn = document.getElementById('print');
-    const mobileQuery = window.matchMedia('(max-width: 960px)');
+    const main = document.getElementById('main');
 
     let activeChapter = defaultChapter;
     let readingMode = options.defaultLang || 'zh';
     let searchTimer = null;
 
-    function updateMenuState() {
+    function setMenu(expanded) {
       if (!menuBtn || !sidebar) return;
-      const expanded = mobileQuery.matches
-        ? document.body.classList.contains('mobile-menu')
-        : !document.body.classList.contains('sidebar-collapsed');
+      if (!expanded && sidebar.contains(document.activeElement)) menuBtn.focus({preventScroll:true});
+      document.body.classList.toggle('directory-open',expanded);
       menuBtn.setAttribute('aria-expanded', String(expanded));
-      if (scrim) scrim.hidden = !(mobileQuery.matches && expanded);
+      const label = menuBtn.querySelector('.reader-menu-label');
+      const en = readingMode==='en';
+      const text = en ? (expanded?'Hide contents':'Show contents') : (expanded?'收起目录':'展开目录');
+      if (label) label.textContent = text;
+      menuBtn.setAttribute('aria-label',text);
+      if (scrim) scrim.hidden = !expanded;
       sidebar.inert = !expanded;
+      if (main) main.inert = expanded;
     }
 
-    function closeMobileMenu() {
-      document.body.classList.remove('mobile-menu');
-      updateMenuState();
+    function closeMenu() {
+      if (document.body.classList.contains('directory-open')) setMenu(false);
     }
 
-    if (menuBtn) {
-      menuBtn.addEventListener('click', () => {
-        document.body.classList.toggle(mobileQuery.matches ? 'mobile-menu' : 'sidebar-collapsed');
-        updateMenuState();
-      });
-    }
-    if (sidebarCloseBtn) {
-      sidebarCloseBtn.addEventListener('click', () => {
-        if (mobileQuery.matches) closeMobileMenu();
-        else {
-          document.body.classList.add('sidebar-collapsed');
-          updateMenuState();
-        }
-      });
-    }
-    if (scrim) scrim.addEventListener('click', closeMobileMenu);
-    mobileQuery.addEventListener('change', closeMobileMenu);
+    menuBtn?.addEventListener('click', e => {
+      const opening = menuBtn.getAttribute('aria-expanded')!=='true';
+      setMenu(opening);
+      if (opening && !e.detail) sidebarCloseBtn?.focus({preventScroll:true});
+    });
+    sidebarCloseBtn?.addEventListener('click', closeMenu);
+    document.addEventListener('click',e=>{
+      if (!menuBtn?.contains(e.target) && !sidebar?.contains(e.target)) closeMenu();
+    });
 
     function showChapter(id, shouldScrollTop = true) {
       if (!chapters.some(ch => ch.id === id)) id = defaultChapter;
@@ -16478,7 +16669,7 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
 
       const isSubTarget = Boolean(target && owningChapter && target !== owningChapter);
       showChapter(owningChapter ? owningChapter.id : defaultChapter, !isSubTarget);
-      closeMobileMenu();
+      closeMenu();
 
       if (isSubTarget) {
         const parentDetails = target.closest('details');
@@ -16567,6 +16758,7 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
       const prevOffset = anchorCard ? anchorCard.getBoundingClientRect().top : 0;
 
       readingMode = mode;
+      setMenu(false);
       document.body.dataset.lang = mode;
       document.documentElement.lang = mode === 'en' ? 'en' : 'zh-CN';
       langButtons.forEach(btn => {
@@ -16598,14 +16790,14 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
       if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) && !document.activeElement?.isContentEditable) {
         if (searchInput) {
           e.preventDefault();
+          closeMenu();
           searchInput.focus();
         }
       } else if (e.key === 'Escape') {
-        if (searchInput && searchInput.value) {
+        if (document.body.classList.contains('directory-open')) closeMenu();
+        else if (searchInput && searchInput.value) {
           searchInput.value = '';
           performSearch(false);
-        } else {
-          closeMobileMenu();
         }
       }
     });
@@ -16618,7 +16810,6 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
     try { savedLang = localStorage.getItem(storageKey) || readingMode; } catch {}
     setReadingMode(savedLang, false);
     routeHash();
-    updateMenuState();
 
     if (typeof window.renderMath === 'function') {
       window.renderMath(document.body);
@@ -17892,7 +18083,28 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (value, lo, hi) => Math.max(lo, Math.min(value, hi));
 
-  // Keep the focusable native range and its step/keyboard semantics. Only paint the surface.
+  // Only the Ocean settings are continuous. The lab ranges have meaningful discrete steps.
+  function continuousSetting(input, paper) {
+    const root = document.documentElement;
+    input.step = 'any';
+    if (paper) {
+      // The bundled control rounds on creation. Recover the actual stored alpha, including fractions.
+      input.value = root.style.getPropertyValue('--paper-alpha') || input.defaultValue;
+      root.style.setProperty('--paper-alpha', input.value);
+    }
+    input.addEventListener('keydown', e => {
+      if (e.altKey || e.metaKey || e.ctrlKey) return;
+      const unit = e.shiftKey ? .001 : .01;
+      const delta = {ArrowLeft:-unit, ArrowDown:-unit, ArrowUp:unit, ArrowRight:unit, PageDown:-.1, PageUp:.1}[e.key];
+      if (typeof delta!=='number') return; // Home and End retain the native endpoints.
+      e.preventDefault();
+      const before = input.value;
+      input.value = (input.valueAsNumber + delta).toFixed(8);
+      if (input.value === before) return;
+      for (const type of ['input','change']) input.dispatchEvent(new Event(type,{bubbles:true}));
+    });
+  }
+
   function slider(input) {
     const box = document.createElement('span');
     box.className = 'reader-slider';
@@ -17905,11 +18117,9 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
       label.parentElement.htmlFor = input.id;
       input.setAttribute('aria-labelledby', label.id);
     }
-    // With a min of .62, a .02 step would round the original 85% to 86%.
-    if (input.id==='ocean-paper-alpha') {
-      input.step='0.01';
-      input.value=String(parseFloat(output.textContent)/100);
-    }
+    const paper = input.id==='ocean-paper-alpha';
+    const continuous = paper || input.id==='ocean-speed';
+    if (continuous) continuousSetting(input,paper);
     const play = input.id==='af-prog' ? get('af-play') : input.id==='fr-pos' ? get('fr-play') : null;
     if (play) {
       const pause = () => { if (play.textContent.includes('⏸')) play.click(); };
@@ -17919,11 +18129,21 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
     input.before(box);
     box.append(input);
     const thumb = box.querySelector('.reader-thumb');
+    const run = box.querySelector('.reader-run');
     if (output) output.classList.add('reader-value');
     const fill = box.querySelector('.reader-fill');
     let lastRatio, lastTime, settle;
     const paint = () => {
-      const ratio = clamp((input.valueAsNumber - Number(input.min))/(Number(input.max)-Number(input.min)),0,1);
+      const value = input.valueAsNumber;
+      const ratio = clamp((value - Number(input.min))/(Number(input.max)-Number(input.min)),0,1);
+      if (continuous) {
+        // Format only the label. The simulation, paper and thumb all use the unrounded value.
+        const holding = box.classList.contains('held');
+        let text = paper ? (value*100).toFixed(1) : value.toFixed(3);
+        if (!holding) text = paper ? text.replace(/\.0$/,'') : text.replace(/0$/,'');
+        text += paper ? '%' : '×';
+        if (output.textContent!==text) output.textContent=text;
+      }
       const display = output?.textContent || input.value;
       if (input.getAttribute('aria-valuetext')!==display) {
         input.setAttribute('aria-valuetext',display);
@@ -17931,8 +18151,7 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
       if (lastRatio===ratio) return;
       const now = performance.now();
       // Keep the thumb centred on the browser's 26px native thumb at both endpoints.
-      thumb.style.left = ratio*100+'%';
-      fill.style.setProperty('--p', String(ratio));
+      run.style.transform = fill.style.transform = 'translate3d('+ratio*100+'%,0,0)';
 
       if (box.classList.contains('held') && !reduced.matches) {
         const speed = Math.min(1, Math.abs(ratio-lastRatio)*350 / Math.max(12,now-lastTime));
@@ -17947,6 +18166,8 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
       if (!e.isPrimary || e.button!==0) return;
       box.classList.add('held');
       output?.classList.add('value-active');
+      if (paper) document.documentElement.classList.add('tuning-paper');
+      if (continuous) paint();
       lastTime = performance.now();
       const release = event => {
         if (event.type==='blur' ? event.target!==window : event.pointerId!==e.pointerId) return;
@@ -17954,12 +18175,14 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
         thumb.style.scale = '';
         box.classList.remove('held');
         output?.classList.remove('value-active');
+        if (paper) document.documentElement.classList.remove('tuning-paper');
+        if (continuous) paint();
         for(const type of ['pointerup','pointercancel','blur']) window.removeEventListener(type,release,true);
       };
       for(const type of ['pointerup','pointercancel','blur']) window.addEventListener(type,release,true);
     });
     // The lab can change a value without firing input (presets, dew point limits, playback).
-    if (output) new MutationObserver(paint).observe(output,{childList:true,characterData:true,subtree:true});
+    if (output && !continuous) new MutationObserver(paint).observe(output,{childList:true,characterData:true,subtree:true});
     input.addEventListener('input',paint);
     input.addEventListener('change',paint);
     paint();
@@ -18319,17 +18542,114 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
     new MutationObserver(()=>{if(panel.hidden) close(false,true);}).observe(panel,{attributes:true,attributeFilter:['hidden']});
   }
 
-  function feedback() {
-    const menu=get('menu');
-    function updateMenu(){
-      const open=menu.getAttribute('aria-expanded')==='true';
-      const label=menu.querySelector('.reader-menu-label');
-      const cn=label.querySelector('.lang-zh-only') || label;
-      cn.textContent=open?'收起目录':'展开目录';
-      menu.setAttribute('aria-label',cn.textContent+(open?' · Hide contents':' · Show contents'));
+  function directory() {
+    const sidebar=get('sidebar');
+    const heading=sidebar.querySelector('.reader-sidebar-heading');
+    // Only the outer mask unfolds. The full-height scrollport keeps its position and metrics.
+    const frame=document.createElement('div');
+    frame.className='reader-directory';
+    sidebar.before(frame);
+    frame.append(sidebar);
+    get('sidebar-close').innerHTML=symbol('M6 6 18 18 M18 6 6 18',14);
+    get('menu').querySelector('.reader-menu-icon').innerHTML=symbol('M3 5h18 M3 12h12 M3 19h18',17);
+    const print=get('print');
+    print.insertAdjacentHTML('afterbegin',symbol('M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z',16));
+    print.setAttribute('aria-label','打印提纲 · Print outline');
+
+    // The track belongs to the sticky header so wheel and trackpad events still reach the sidebar.
+    const bar=document.createElement('div');
+    bar.className='directory-scrollbar';
+    bar.tabIndex=0;
+    bar.setAttribute('role','scrollbar');
+    bar.setAttribute('aria-label','滚动目录 · Scroll contents');
+    bar.setAttribute('aria-controls',sidebar.id);
+    bar.setAttribute('aria-orientation','vertical');
+    bar.setAttribute('aria-valuemin','0');
+    bar.setAttribute('aria-valuemax','100');
+    bar.innerHTML='<span class="directory-grip" aria-hidden="true"></span>';
+    const grip=bar.firstChild;
+    heading.append(bar);
+    let max=0, travel=0, size=0, drag=null, idle;
+    function position(fraction) {
+      grip.style.transform='translate3d(0,'+fraction*travel+'px,0)';
+      const percent=String(Math.round(fraction*100));
+      if (bar.getAttribute('aria-valuenow')!==percent) bar.setAttribute('aria-valuenow',percent);
     }
-    new MutationObserver(updateMenu).observe(menu,{attributes:true,attributeFilter:['aria-expanded']});
-    updateMenu();
+    function sync() {
+      if (!drag?.moving) position(max ? clamp(sidebar.scrollTop/max,0,1) : 0);
+    }
+    function measure() {
+      const titleHeight=heading.offsetHeight;
+      const visible=Math.max(0,sidebar.clientHeight-titleHeight);
+      const length=Math.max(0,visible-28);
+      sidebar.style.scrollPaddingTop=titleHeight+'px';
+      bar.style.height=length+'px';
+      max=Math.max(0,sidebar.scrollHeight-sidebar.clientHeight);
+      bar.hidden=max<=0 || length<42;
+      // A nearly full directory still needs enough travel for a precise drag.
+      size=Math.min(length*.38,clamp(length*visible/Math.max(1,visible+max),42,108));
+      travel=length-size;
+      grip.style.height=size+'px';
+      sync();
+    }
+    function release(e) {
+      if (!drag || (e.type!=='blur' && e.pointerId!==drag.id)) return;
+      const id=drag.id;
+      drag=null;
+      if (bar.hasPointerCapture(id)) bar.releasePointerCapture(id);
+      bar.classList.remove('grabbing');
+      sync();
+    }
+    bar.addEventListener('pointerdown',e=>{
+      if (drag || !e.isPrimary || e.button!==0 || !max) return;
+      e.preventDefault();
+      const top=bar.getBoundingClientRect().top;
+      const y=e.clientY-top;
+      const offset=e.clientY-grip.getBoundingClientRect().top;
+      const onGrip=offset>=0 && offset<=size;
+      drag={id:e.pointerId,origin:top+(onGrip?offset:size/2),start:e.clientY,moving:onGrip};
+      bar.focus({preventScroll:true});
+      bar.setPointerCapture(e.pointerId);
+      bar.classList.add('grabbing');
+      if (onGrip) sidebar.scrollTo({top:sidebar.scrollTop,behavior:'instant'});
+      else sidebar.scrollTo({top:max*clamp((y-size/2)/travel,0,1),behavior:reduced.matches?'instant':'smooth'});
+    });
+    bar.addEventListener('pointermove',e=>{
+      if (drag?.id!==e.pointerId || !travel || (!drag.moving && Math.abs(e.clientY-drag.start)<2)) return;
+      drag.moving=true;
+      const fraction=clamp((e.clientY-drag.origin)/travel,0,1);
+      sidebar.scrollTop=fraction*max;
+      // Keep fractional pointer positions even when the browser rounds scrollTop.
+      position(fraction);
+    });
+    // Keep a fast thumb drag from starting a browser fling that consumes the next tap.
+    // Only the rail owns this gesture. The list retains native touch scrolling and inertia.
+    bar.addEventListener('touchmove',e=>{
+      if (drag && e.cancelable && e.touches.length===1) e.preventDefault();
+    },{passive:false});
+    for (const t of ['pointerup','pointercancel','lostpointercapture']) bar.addEventListener(t,release);
+    window.addEventListener('blur',release);
+    bar.addEventListener('keydown',e=>{
+      const page=(sidebar.clientHeight-heading.offsetHeight)*.9;
+      const step={ArrowUp:-40,ArrowDown:40,PageUp:-page,PageDown:page,Home:-max,End:max}[e.key];
+      if (typeof step!=='number' || e.metaKey || e.altKey || e.ctrlKey) return;
+      e.preventDefault();
+      sidebar.scrollTop+=step;
+      sync();
+    });
+    sidebar.addEventListener('scroll',()=>{
+      sync();
+      if (drag || reduced.matches || bar.matches(':focus-visible')) return;
+      bar.classList.add('scrolling');
+      clearTimeout(idle);
+      idle=setTimeout(()=>bar.classList.remove('scrolling'),420);
+    },{passive:true});
+    const resize=new ResizeObserver(measure);
+    for (const el of [sidebar,...sidebar.children]) resize.observe(el);
+    measure();
+  }
+
+  function feedback() {
     const dock=get('ocean-settings-toggle'), panel=get('ocean-settings-panel');
     const grip=panel.querySelector('.ocean-panel-heading');
     const close=document.createElement('button');
@@ -18397,6 +18717,7 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
   document.addEventListener('DOMContentLoaded',()=>{
     document.querySelectorAll('input[type=range]').forEach(slider);
     languageRail(document.querySelector('.language-switch'));
+    directory();
     feedback();
   },{once:true});
 })();
