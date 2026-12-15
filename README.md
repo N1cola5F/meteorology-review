@@ -1,12 +1,11 @@
-﻿# Meteorology Basics · 气象学全英文闭卷复习空间 (ZFAI S7 ME7001)
+﻿# Meteorology Basics · 气象学全英文闭卷主攻复习空间 (ZFAI S7 ME7001)
 
 - **Live Site (GitHub Pages)**: https://n1cola5f.github.io/meteorology-review/
 - **Companion Course**: [Digital Electronics · 数字电子学复习空间](https://n1cola5f.github.io/digital-electronics-review/)
 
 ## Highlights
-- 《测量理论》古典学术教材版式（Times New Roman + 思源宋体，中/英/对照三态切换）
-- 100% 原版 [`jiezi1234/character-ocean`](https://github.com/jiezi1234/character-ocean) 海洋背景与控制坞（7 种字符模式、11 种海洋生物、浅色纸面 / 深海夜间切换）
-- 全离线 KaTeX 真 LaTeX 数学渲染（1,410 处公式节点）
-- 62 张中英法双/三语核心卡片、5 幅 Python `matplotlib` Nature 风格多面板科学矢量图
-- 6 大航空气象物理交互沙盘（QFE/QNH/QNE 气压测高、水平风四力平衡、绝热抬升与焚风、锋面过境、三圈环流、CAT I–IIIC / MDRS）
-- 王涛 30 核心扫描必背词表 + 22 航空缩略语拼写默写、15 空选词填空 + 5 单选全英文随机模拟卷、Quentin GUIET 13 道 Quiz + 5 道 Exercice-bilan 精解
+- 《测量理论》古典学术教材版式（Times New Roman + 思源宋体，中/英/对照三态切换），全离线 KaTeX 数学渲染与原版 [`jiezi1234/character-ocean`](https://github.com/jiezi1234/character-ocean) 海洋动效与液态玻璃控件
+- **主攻法方 Quentin GUIET（Part 2 四讲原序）**：22 张逐页核对的三语精析卡，完整覆盖大气/WWW/NWP/航空影响、水汽相变与湿度、国际十云属/ICAO 云幕高/成雨微物理/天气雷达，以及全球大气环流与天气尺度扰动
+- **巴黎冷锋五问（Exercice - bilan 可演算实战案例）**：离线嵌入 Slide 135 西欧天气形势原图、两段绝热抬升交互演算与手算核对器（`20°C / 14°C → LCL 750 m / 12.5°C → 1500 m / 8.0°C`）及 5 问法英中精解
+- **题源严格分列**：法方 13 道讲义课堂原题与 20 道自编全英文冲刺练习分栏呈现，绝不混抽、明确标明来源
+- **独立中方王涛重点板块**：标准大气三常数（`1013.25 hPa / 15°C / 0.65°C/100m`）、纯 30 条扫描原表词汇（0 混入，支持表格速览与闭卷拼写校验）及 15 空 + 5 选专项自测
