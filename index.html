@@ -2246,84 +2246,257 @@ html[data-theme="dark"] .gloss-cloze {
   padding: 18px 20px;
   margin: 16px 0 22px;
 }
-#wang-mock-root { scroll-margin-top: calc(var(--topbar-h) + 16px); }
-.mock-hint-controls {
+#wang-mock-root {
+  --frost: rgba(247,244,234,.8);
+  --face: rgba(255,255,255,.72);
+  --rim: inset 0 1px 0 #fff, 0 0 0 .7px rgba(83,65,33,.15);
+  --press: rgba(30,58,95,.065);
+  --switch-off: #aba99f;
+  --switch-on: #318566;
+  --action: #203e62;
+  --snap: cubic-bezier(.2,.8,.2,1);
+  scroll-margin-top: calc(var(--topbar-h) + 16px);
+}
+html[data-theme="dark"] #wang-mock-root {
+  --frost: rgba(21,36,51,.86);
+  --face: rgba(226,237,255,.08);
+  --rim: inset 0 1px 0 #e8f5ff2b, 0 0 0 .7px #d1e2f51c;
+  --press: rgba(157,200,248,.13);
+  --switch-off: #586a7a;
+  --switch-on: #339d77;
+  --action: #325f8b;
+}
+#wang-mock-root .viz-header { justify-content: flex-start; gap: 2px 14px; }
+#wang-mock-root h3 { color: var(--ink); font-size: 20px; }
+.mock-format, #wang-mock-best, #wang-mock-paper h4 small {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+#wang-mock-best { margin-left: auto; font-variant-numeric: tabular-nums; }
+#wang-mock-paper h4 small { margin-left: 8px; }
+.viz-toolbar.mock-toolbar {
+  padding: 7px 10px;
+  gap: 6px 12px;
+  border: none;
+  border-radius: 17px;
+  background: linear-gradient(135deg,var(--face),transparent 40%),var(--frost);
+  box-shadow: var(--rim), 0 4px 14px -6px #151b2926;
+  -webkit-backdrop-filter: blur(20px) saturate(132%);
+  backdrop-filter: blur(20px) saturate(132%);
+  -webkit-tap-highlight-color: transparent;
+}
+.mock-actions, .mock-hint-controls, .mock-actions button, .mock-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.mock-hint-controls { margin-left: auto; gap: 0; }
+.mock-hint-controls::before {
+  content: "";
+  width: 1px;
+  height: 20px;
+  background: var(--line-soft);
+  margin-inline: 8px;
+  order: 1;
+}
+.mock-switch:last-child { order: 2; }
+.mock-actions button, .mock-switch {
+  min-height: 40px;
+  font: 600 14px/1.4 var(--font-serif);
+  color: var(--ink-soft);
+  white-space: nowrap;
+  border-radius: 11px;
+  transition: background-color 140ms ease, transform 150ms var(--snap);
+}
+.mock-actions button {
+  border: 0;
+  padding: 0 15px;
+  color: var(--navy);
+  background: var(--face);
+  box-shadow: var(--rim), 0 2px 4px #1118230d;
+}
+.mock-actions svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#wang-mock-grade-btn {
+  background: var(--action);
+  color: #fff;
+  box-shadow: inset 0 1px 1px #ffffff36, 0 2px 5px #1e3a5f27;
+}
+.mock-actions button:active { transform: scale(.97); }
+.mock-switch {
+  position: relative;
+  gap: 12px;
+  padding-inline: 10px;
+  min-height: 44px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mock-switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  z-index: 1;
+  opacity: 0;
+  touch-action: pan-y pinch-zoom;
+  cursor: pointer;
+}
+.mock-switch.held input { cursor: grabbing; }
+.mock-track {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  border-radius: 16px;
+  background: var(--switch-off);
+}
+.mock-track::before, .mock-track::after, .mock-lens, .mock-lens::before, .mock-lens::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  border-radius: inherit;
+}
+.mock-track::before { background: var(--switch-on); opacity: 0; }
+.mock-track::after { box-shadow: inset 0 1px 3px #101a2733, 0 1px 0 #ffffff38; }
+.mock-switch input:checked + .mock-track::before { opacity: 1; }
+.mock-switch input:focus-visible + .mock-track { outline: 2px solid var(--navy); outline-offset: 3px; }
+.mock-thumb {
+  position: absolute;
+  z-index: 1;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 20px;
+  border-radius: 15px;
+  pointer-events: none;
+  transform: translateX(0);
+}
+.mock-lens {
+  box-shadow: 0 1px 4px #0b14233b, 0 0 0 .6px #15213728;
+}
+.mock-switch input:checked + .mock-track .mock-thumb { transform: translateX(16px); }
+.mock-lens::after {
+  background: linear-gradient(#fff,#fffdf8 54%,#f5f3ed);
+  box-shadow: inset 0 1px 1px #fff, inset 0 -1px 1px #0002;
+}
+/* Match the Ocean slider's pearl at rest and transparent lens while held. */
+.mock-lens::before {
+  opacity: 0;
+  background: radial-gradient(70% 62% at 34% 0,#fffc,transparent 74%),
+    radial-gradient(64% 42% at 72% 100%,#fffa,transparent),
+    linear-gradient(112deg,#ffffff90,transparent 37%,transparent 65%,#ffffff87),#ffffff30;
+  box-shadow: inset 0 0 2px 1px #fffc, inset 0 0 0 1px #fff8, inset 0 -2px 4px #28344438;
+}
+.mock-switch.held .mock-lens::after { opacity: 0; }
+.mock-switch.held .mock-lens::before { opacity: 1; }
+.mock-switch.sliding input + .mock-track::before { opacity: var(--mix); transition: none; }
+@media (hover: hover) and (pointer: fine) {
+  .mock-switch:hover, .mock-actions button:hover { background-color: var(--press); }
+  #wang-mock-grade-btn:hover { background-color: color-mix(in srgb,var(--action),white 10%); }
+}
+@media (forced-colors: active) {
+  .mock-switch input { position: static; width: 22px; height: 22px; opacity: 1; }
+  .mock-track { display: none; }
+}
+
+/* Each fold measures its own text, including multiline hints on a narrow page. */
+.mock-fold { display: grid; grid-template-rows: 1fr; }
+.mock-fold > div { min-height: 0; overflow: clip; }
+.mock-fold[hidden], .hide-zh-clues .cloze-zh-clue {
+  display: none;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+}
+.cloze-zh-clue { color: var(--muted); font-size: 13px; }
+.cloze-zh-clue span {
+  display: inline-block;
+  margin: 4px 9px 0 0;
+  padding-right: 9px;
+  border-right: 1px solid var(--line);
+  line-height: 1;
+  font-size: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mock-motion .mock-switch:not(.sliding) .mock-thumb {
+    transition: transform 250ms cubic-bezier(.22,.88,.26,1.15);
+  }
+  .mock-motion .mock-switch:not(.sliding) .mock-track::before { transition: opacity 165ms ease; }
+  .mock-motion .mock-lens { transition: transform 190ms cubic-bezier(.2,.84,.26,1.18); }
+  .mock-motion .mock-lens::before, .mock-motion .mock-lens::after { transition: opacity 125ms ease-out; }
+  .mock-motion .mock-switch.held .mock-lens { transform: scale(1.46,1.38); }
+  .mock-motion .mock-fold {
+    transition: grid-template-rows 235ms var(--snap), opacity 175ms ease-out, display 235ms allow-discrete;
+  }
+  .mock-motion .mock-fold[hidden], .mock-motion .hide-zh-clues .cloze-zh-clue {
+    transition-duration: 180ms, 110ms, 180ms;
+  }
+  @starting-style {
+    .mock-motion .mock-fold { grid-template-rows: 0fr; opacity: 0; }
+  }
+}
+.bank-caption {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-left: auto;
-}
-@media (max-width: 640px) {
-  .mock-hint-controls { margin-left: 0; }
-}
-.mock-clue-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-}
-.mock-clue-switch input {
-  appearance: none;
-  width: 30px;
-  height: 17px;
-  margin: 0;
-  padding: 2px;
-  border-radius: 10px;
-  background: var(--muted);
-  cursor: pointer;
-}
-.mock-clue-switch input::before {
-  content: "";
-  display: block;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--paper);
-}
-.mock-clue-switch input:checked { background: var(--emerald); }
-.mock-clue-switch input:checked::before { transform: translateX(13px); }
-@media (forced-colors: active) {
-  .mock-clue-switch input { appearance: auto; }
-  .mock-clue-switch input::before { content: none; }
-}
-.cloze-zh-clue {
-  font-size: 12.5px;
+  align-items: baseline;
+  gap: 0 10px;
   color: var(--muted);
-  margin-top: 4px;
+  font-size: 12.5px;
 }
-.hide-zh-clues .cloze-zh-clue { display: none; }
+.bank-caption strong { font-size: 16px; color: var(--navy); }
 .word-bank {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 8px;
-  padding: 10px 12px;
-  background: rgba(240, 234, 217, 0.65);
-  border: 1px solid var(--line);
-  margin: 10px 0 14px;
-}
-html[data-theme="dark"] .word-bank {
-  background: rgba(19, 39, 56, 0.65);
+  gap: 7px;
+  padding: 6px 5px;
+  margin: 0 -1px;
 }
 .bank-chip {
-  border: 1px solid var(--line);
+  max-width: 100%;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
   background: var(--card-surface);
-  padding: 3px 9px;
-  font-size: 13px;
+  padding: 6px 11px;
+  font-size: 14px;
   cursor: pointer;
-  transition: background-color 140ms var(--ease-out), transform 140ms var(--ease-out);
+  transition: background-color 140ms var(--ease-out), transform 140ms var(--ease-out), border-color 140ms ease;
 }
-.bank-chip:hover {
-  border-color: var(--burgundy);
-  background: var(--burgundy-soft);
+@media (hover: hover) and (pointer: fine) {
+  .bank-chip:hover { border-color: var(--navy); background: var(--navy-soft); }
 }
 .bank-chip:active {
   transform: scale(0.97);
 }
 .bank-chip.selected {
-  background: var(--burgundy);
-  color: #fff;
-  border-color: var(--burgundy);
-  font-weight: 700;
+  background: var(--navy-soft);
+  color: var(--navy);
+  border-color: var(--navy);
+}
+@media (max-width: 720px) {
+  #wang-mock-root { padding: 14px 12px; }
+  #wang-mock-root .viz-header { gap: 0 6px; }
+  .mock-format { order: 1; width: 100%; }
+  .mock-actions, .mock-hint-controls { width: 100%; }
+  .mock-actions button, .mock-switch { flex: 1; padding: 0; font-size: 13px; gap: 6px; }
+  .mock-actions button { min-height: 44px; }
+  .viz-toolbar.mock-toolbar { padding: 9px 8px 3px; gap: 3px; }
+  .mock-hint-controls::before { margin-inline: 4px; }
+  #wang-mock-paper h4 small { display: block; margin-left: 0; }
+  .word-bank { gap: 6px; }
+  .bank-chip { min-height: 34px; padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mock-actions button, .mock-switch, .bank-chip { transition: none; }
+  .mock-actions button:active, .bank-chip:active { transform: none; }
 }
 
 .cloze-item, .mcq-item {
@@ -10876,18 +11049,32 @@ L 693.206154 213.743492
 
     <div class="mock-panel" id="wang-mock-root" style="margin-top:24px;border-top-color:var(--emerald)">
       <div class="viz-header">
-        <h3>中方 20 题专项自测：15 空原表填空 + 5 道基础概念单选（自编练习 · 不混入法方题）</h3>
-        <span class="viz-tag" id="wang-mock-best">中方自测最高：尚未交卷</span>
+        <h3>中方专项自测</h3>
+        <span class="mock-format">15 道填空 · 5 道单选 · 自编练习</span>
+        <span id="wang-mock-best"></span>
       </div>
-      <div class="viz-toolbar">
-        <button type="button" class="viz-btn active" id="wang-mock-gen-btn">↻ 重新随机组卷（15 空 + 5 选）</button>
-        <button type="button" class="viz-btn" id="wang-mock-grade-btn" style="border-color:var(--emerald);color:var(--emerald);font-weight:700">✓ 交卷判分与拼写核对</button>
-        <div class="mock-hint-controls">
-          <button type="button" class="viz-btn" id="wang-mock-bank-toggle" aria-pressed="false">隐藏词库</button>
-          <label class="viz-btn mock-clue-switch">
-            中文线索
-            <input type="checkbox" role="switch" id="wang-mock-clue-toggle" aria-controls="wang-mock-paper" checked>
-          </label>
+      <div class="viz-toolbar mock-toolbar">
+        <div class="mock-actions">
+          <button type="button" id="wang-mock-gen-btn" title="重新随机组卷，清空本次作答">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2.3 0 3.8-1.6 5-3.2m4-5.6C15.2 7.6 16.7 6 19 6h2m-3-3 3 3-3 3"/></svg>
+            重新组卷
+          </button>
+          <button type="button" id="wang-mock-grade-btn" title="交卷判分与拼写核对">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+            交卷判分
+          </button>
+        </div>
+        <div class="mock-hint-controls" role="group" aria-label="填空辅助">
+          <label class="mock-switch">
+    英文词库
+    <input type="checkbox" role="switch" id="wang-mock-bank-toggle" aria-controls="wang-word-bank-wrap" autocomplete="off" checked>
+    <span class="mock-track" aria-hidden="true"><span class="mock-thumb"><span class="mock-lens"></span></span></span>
+  </label>
+          <label class="mock-switch">
+    中文线索
+    <input type="checkbox" role="switch" id="wang-mock-clue-toggle" aria-controls="wang-mock-paper" autocomplete="off" checked>
+    <span class="mock-track" aria-hidden="true"><span class="mock-thumb"><span class="mock-lens"></span></span></span>
+  </label>
         </div>
       </div>
       <div class="score-banner" id="wang-mock-result" hidden></div>
@@ -14218,6 +14405,7 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
   const STORAGE_FR_DRILL = 'meteo-v3-fr-drill-best';
   const STORAGE_WANG_MOCK = 'meteo-v3-wang-mock-best';
   const STORAGE_WANG_CLUES = 'meteo-v3-wang-mock-zh-clues';
+  const STORAGE_WANG_BANK = 'meteo-v3-wang-mock-bank';
 
   function esc(s) {
     return String(s || '')
@@ -14640,7 +14828,65 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
   // ==========================================================================
   // 4. Prof. Wang Focused 20-Q Self-Authored Mock (15 Core-30 Cloze + 5 Core MCQs)
   // ==========================================================================
-  function initWangCoreMock() {
+  // Keep native checkbox clicks and Space. Only a sideways drag takes over.
+  function bindMockSwitch(input, key, apply) {
+    const label = input.closest('label');
+    const track = label.querySelector('.mock-track');
+    const thumb = track.querySelector('.mock-thumb');
+    let press = null;
+    let suppressClick = false;
+
+    try { input.checked = localStorage.getItem(key) !== 'false'; } catch {}
+    input.addEventListener('change', () => {
+      apply(input.checked);
+      try { localStorage.setItem(key, String(input.checked)); } catch {}
+    });
+    input.addEventListener('pointerdown', e => {
+      if (press || !e.isPrimary || e.button !== 0 || !track.offsetWidth) return;
+      suppressClick = false;
+      const travel = track.clientWidth - 2 * thumb.offsetLeft - thumb.offsetWidth;
+      // Take over at the rendered position, even during a previous release.
+      const x = new DOMMatrixReadOnly(getComputedStyle(thumb).transform).m41;
+      press = { id: e.pointerId, start: e.clientX, travel, x, sliding: false };
+      input.setPointerCapture(e.pointerId);
+      label.classList.add('held');
+    });
+    input.addEventListener('pointermove', e => {
+      if (press?.id !== e.pointerId) return;
+      const dx = e.clientX - press.start;
+      if (!press.sliding && Math.abs(dx) < 4) return;
+      press.sliding = true;
+      const x = Math.max(0, Math.min(press.travel, press.x + dx));
+      press.progress = x / press.travel;
+      label.classList.add('sliding');
+      thumb.style.transform = `translateX(${x}px)`;
+      track.style.setProperty('--mix', press.progress);
+    });
+    function release(e) {
+      if (!press || (e.type !== 'blur' && press.id !== e.pointerId)) return;
+      const { sliding, progress } = press;
+      press = null;
+      if (sliding && e.type === 'pointerup') {
+        suppressClick = true;
+        const checked = progress >= .5;
+        if (input.checked !== checked) {
+          input.checked = checked;
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+      thumb.style.removeProperty('transform');
+      track.style.removeProperty('--mix');
+      label.classList.remove('held', 'sliding');
+    }
+    for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) input.addEventListener(event, release);
+    window.addEventListener('blur', release);
+    input.addEventListener('click', e => {
+      if (suppressClick && e.detail) e.preventDefault();
+      suppressClick = false;
+    });
+  }
+
+  function initWangCoreMock(ocean) {
     const root = document.getElementById('wang-mock-root');
     if (!root || !window.__METEO_DATA__) return;
 
@@ -14652,34 +14898,34 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
     const resultEl = document.getElementById('wang-mock-result');
     const genBtn = document.getElementById('wang-mock-gen-btn');
     const gradeBtn = document.getElementById('wang-mock-grade-btn');
-    const bankToggleBtn = document.getElementById('wang-mock-bank-toggle');
+    const bankToggle = document.getElementById('wang-mock-bank-toggle');
     const clueToggle = document.getElementById('wang-mock-clue-toggle');
 
     let currentCloze = [];
     let currentMcqs = [];
     let activeInput = null;
-    let showWordBank = true;
 
     function updateBest() {
       if (!bestEl) return;
       let best = null;
       try { best = localStorage.getItem(STORAGE_WANG_MOCK); } catch {}
-      bestEl.textContent = best ? `中方自测最高：${best} / 20` : '中方自测最高：尚未交卷';
+      bestEl.textContent = best ? `最高分 ${best} / 20` : '尚未交卷';
     }
 
     function generate() {
+      root.classList.remove('mock-motion');
       currentCloze = shuffle(core30).slice(0, 15);
       currentMcqs = shuffle(wangCoreMcqs).slice(0, 5);
       const bankWords = shuffle(currentCloze.map(t => t.en));
       if (resultEl) { resultEl.hidden = true; resultEl.innerHTML = ''; }
 
       const bankHtml = `
-        <div id="wang-word-bank-wrap" ${showWordBank ? '' : 'hidden'}>
-          <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px">
-            Word Bank（源自王涛 30 词扫描原表 · 点击词条填入当前空格，可分别关闭词库和中文线索）
-          </div>
-          <div class="word-bank">
-            ${bankWords.map(w => `<button type="button" class="bank-chip" data-word="${esc(w)}">${esc(w)}</button>`).join('')}
+        <div class="mock-fold" id="wang-word-bank-wrap" ${bankToggle.checked ? '' : 'hidden inert'}>
+          <div>
+            <div class="bank-caption"><strong>Word Bank</strong>点击词条填入当前空格</div>
+            <div class="word-bank">
+              ${bankWords.map(w => `<button type="button" class="bank-chip" data-word="${esc(w)}">${esc(w)}</button>`).join('')}
+            </div>
           </div>
         </div>
       `;
@@ -14690,7 +14936,7 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
         return `
           <div class="cloze-item" id="wcloze-row-${i}">
             <div><strong>${i + 1}.</strong> ${esc(parts[0])}${inputHtml}${esc(parts.slice(1).join('______'))}</div>
-            <div class="cloze-zh-clue">原表 #${t.no} 中文线索：${esc(t.zh)}</div>
+            <div class="mock-fold cloze-zh-clue"><div><span>原表 #${t.no}</span>中文线索：${esc(t.zh)}</div></div>
             <div class="cloze-fb" id="wcloze-fb-${i}" style="font-size:13px;margin-top:4px"></div>
           </div>
         `;
@@ -14716,9 +14962,9 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
 
       paperEl.innerHTML = `
         ${bankHtml}
-        <h4 style="margin:14px 0 8px;color:var(--burgundy)">Section I · 15 空选词填空（仅抽王涛扫描原表 30 词 · 自编题干）</h4>
+        <h4 style="margin:14px 0 8px;color:var(--burgundy)">Section I · 15 道填空 <small>王涛原表 30 词 · 自编题干</small></h4>
         ${clozeHtml}
-        <h4 style="margin:18px 0 8px;color:var(--navy)">Section II · 5 道基础概念单选（仅抽标准大气与 30 词核心性质 · 自编练习）</h4>
+        <h4 style="margin:18px 0 8px;color:var(--navy)">Section II · 5 道单选 <small>标准大气与 30 词核心性质 · 自编练习</small></h4>
         ${mcqHtml}
       `;
 
@@ -14795,49 +15041,63 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
 
     if (genBtn) genBtn.addEventListener('click', generate);
     if (gradeBtn) gradeBtn.addEventListener('click', grade);
-    if (bankToggleBtn) {
-      bankToggleBtn.addEventListener('click', () => {
-        showWordBank = !showWordBank;
-        bankToggleBtn.setAttribute('aria-pressed', String(!showWordBank));
-        bankToggleBtn.textContent = showWordBank ? '隐藏词库' : '显示词库';
-        const wrap = document.getElementById('wang-word-bank-wrap');
-        if (wrap) wrap.hidden = !showWordBank;
-      });
+    const hints = root.querySelector('.mock-hint-controls');
+    // When the current frame is already late, yield the background canvas
+    // for the gesture. Never resume a user-paused Ocean.
+    let resumeTimer = 0;
+    function prioritizeSwitch() {
+      if (!ocean) return;
+      if (!resumeTimer) {
+        const frameTime = document.timeline.currentTime;
+        if (ocean.paused || frameTime == null || performance.now() - frameTime < 18) return;
+        ocean.setPaused(true);
+      }
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => {
+        resumeTimer = 0;
+        if (document.getElementById('ocean-pause')?.getAttribute('aria-pressed') === 'false') ocean.setPaused(false);
+      }, 280);
     }
-
-    if (clueToggle) {
-      const syncClues = () => paperEl.classList.toggle('hide-zh-clues', !clueToggle.checked);
-      try { clueToggle.checked = localStorage.getItem(STORAGE_WANG_CLUES) !== 'false'; } catch {}
-      syncClues();
-      clueToggle.addEventListener('change', () => {
-        syncClues();
-        try { localStorage.setItem(STORAGE_WANG_CLUES, String(clueToggle.checked)); } catch {}
-      });
-    }
+    hints.addEventListener('pointerdown', () => {
+      prioritizeSwitch();
+      root.classList.add('mock-motion');
+    }, true);
+    hints.addEventListener('pointermove', e => { if (e.buttons === 1) prioritizeSwitch(); });
+    hints.addEventListener('pointerup', prioritizeSwitch);
+    hints.addEventListener('keydown', () => root.classList.remove('mock-motion'));
+    bindMockSwitch(bankToggle, STORAGE_WANG_BANK, on => {
+      const bank = document.getElementById('wang-word-bank-wrap');
+      bank.inert = !on;
+      bank.hidden = !on;
+    });
+    const syncClues = on => paperEl.classList.toggle('hide-zh-clues', !on);
+    bindMockSwitch(clueToggle, STORAGE_WANG_CLUES, syncClues);
+    syncClues(clueToggle.checked);
 
     updateBest();
     generate();
   }
 
-  window.initMeteoSprintAndGlossary = function initMeteoSprintAndGlossary() {
+  window.initMeteoSprintAndGlossary = function initMeteoSprintAndGlossary(ocean) {
     initFrenchOfficialQuiz();
     initFrenchSelfAuthoredExam();
     initWangCoreGlossary();
-    initWangCoreMock();
+    initWangCoreMock(ocean);
   };
 })();
 </script>
   <script id="meteo-bootstrap-js">
     (function () {
       'use strict';
+      let ocean;
       if (window.CharacterOcean && typeof window.CharacterOcean.mountCharacterOcean === 'function') {
-        window.CharacterOcean.mountCharacterOcean({ storagePrefix: 'meteo-ocean' });
+        ocean = window.CharacterOcean.mountCharacterOcean({ storagePrefix: 'meteo-ocean' });
       }
       if (typeof window.initMeteoLabs === 'function') {
         window.initMeteoLabs();
       }
       if (typeof window.initMeteoSprintAndGlossary === 'function') {
-        window.initMeteoSprintAndGlossary();
+        window.initMeteoSprintAndGlossary(ocean?.engine);
       }
       if (typeof window.initMeasureReader === 'function') {
         window.initMeasureReader({
