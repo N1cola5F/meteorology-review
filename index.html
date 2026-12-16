@@ -2371,7 +2371,7 @@ html[data-theme="dark"] .gloss-cloze {
   padding: 18px 20px;
   margin: 16px 0 22px;
 }
-#wang-mock-root {
+#wang-mock-root, #fr-official-quiz-root {
   --frost: rgba(247,244,234,.8);
   --face: rgba(255,255,255,.72);
   --rim: inset 0 1px 0 #fff, 0 0 0 .7px rgba(83,65,33,.15);
@@ -2382,7 +2382,7 @@ html[data-theme="dark"] .gloss-cloze {
   --snap: cubic-bezier(.2,.8,.2,1);
   scroll-margin-top: calc(var(--topbar-h) + 16px);
 }
-html[data-theme="dark"] #wang-mock-root {
+html[data-theme="dark"] :is(#wang-mock-root, #fr-official-quiz-root) {
   --frost: rgba(21,36,51,.86);
   --face: rgba(226,237,255,.08);
   --rim: inset 0 1px 0 #e8f5ff2b, 0 0 0 .7px #d1e2f51c;
@@ -2451,7 +2451,7 @@ html[data-theme="dark"] #wang-mock-root {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-#wang-mock-grade-btn {
+#wang-mock-grade-btn, #fr-official-grade-btn {
   background: var(--action);
   color: #fff;
   box-shadow: inset 0 1px 1px #ffffff36, 0 2px 5px #1e3a5f27;
@@ -2526,7 +2526,7 @@ html[data-theme="dark"] #wang-mock-root {
 .mock-switch.sliding input + .mock-track::before { opacity: var(--mix); transition: none; }
 @media (hover: hover) and (pointer: fine) {
   .mock-switch:hover, .mock-actions button:hover { background-color: var(--press); }
-  #wang-mock-grade-btn:hover { background-color: color-mix(in srgb,var(--action),white 10%); }
+  #wang-mock-grade-btn:hover, #fr-official-grade-btn:hover { background-color: color-mix(in srgb,var(--action),white 10%); }
 }
 @media (forced-colors: active) {
   .mock-switch input { position: static; width: 22px; height: 22px; opacity: 1; }
@@ -2607,7 +2607,7 @@ html[data-theme="dark"] #wang-mock-root {
   border-color: var(--navy);
 }
 @media (max-width: 720px) {
-  #wang-mock-root { padding: 14px 12px; }
+  #wang-mock-root, #fr-official-quiz-root { padding: 14px 12px; }
   #wang-mock-root .viz-header { gap: 0 6px; }
   .mock-format { order: 1; width: 100%; }
   .mock-actions, .mock-hint-controls { width: 100%; }
@@ -2780,6 +2780,11 @@ html[data-theme="dark"] .focus-link {
 }
 .opt-sub-zh {
   color: var(--muted);
+}
+#fr-official-quiz-root.hide-fr [lang="fr"],
+#fr-official-quiz-root.hide-zh [lang="zh-CN"],
+#fr-official-quiz-root:not(.hide-zh) .quiz-en-only {
+  display: none;
 }
 
 /* 巴黎冷锋案例布局与演算核对框 */
@@ -11049,11 +11054,24 @@ L 693.206154 213.743492
         <button type="button" class="viz-btn" data-fro-filter="fr-02-water-humidity" aria-pressed="false">Part 2 水汽 (4)</button>
         <button type="button" class="viz-btn" data-fro-filter="fr-03-clouds-precipitation" aria-pressed="false">Part 3 云与降水 (3)</button>
         <button type="button" class="viz-btn" data-fro-filter="fr-04-general-circulation" aria-pressed="false">Part 4 大气环流 (4)</button>
-        <button type="button" class="viz-btn" id="fr-official-toggle-fr" aria-pressed="true" style="margin-left:auto">隐藏法语原文（纯英文视角）</button>
       </div>
-      <div class="viz-toolbar" style="margin-top:-4px">
-        <button type="button" class="viz-btn" id="fr-official-grade-btn" style="border-color:var(--emerald);color:var(--emerald);font-weight:700">✓ 交卷核对讲义原题</button>
-        <button type="button" class="viz-btn" id="fr-official-reset-btn">↻ 清空重做</button>
+      <div class="viz-toolbar mock-toolbar">
+        <div class="mock-actions">
+          <button type="button" id="fr-official-grade-btn">✓ 交卷判分</button>
+          <button type="button" id="fr-official-reset-btn">↻ 清空重做</button>
+        </div>
+        <div class="mock-hint-controls" role="group" aria-label="讲义原题语言">
+          <label class="mock-switch">
+    隐藏法语
+    <input type="checkbox" role="switch" id="fr-official-toggle-fr" aria-controls="fr-official-list" autocomplete="off">
+    <span class="mock-track" aria-hidden="true"><span class="mock-thumb"><span class="mock-lens"></span></span></span>
+  </label>
+          <label class="mock-switch">
+    隐藏中文
+    <input type="checkbox" role="switch" id="fr-official-toggle-zh" aria-controls="fr-official-list fr-official-result" autocomplete="off">
+    <span class="mock-track" aria-hidden="true"><span class="mock-thumb"><span class="mock-lens"></span></span></span>
+  </label>
+        </div>
       </div>
       <div class="score-banner" id="fr-official-result" hidden></div>
       <div id="fr-official-list"></div>
@@ -14693,7 +14711,7 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
   // ==========================================================================
   // 1. GUIET Official 13 Classroom Quizzes (Interactive + Review Mode)
   // ==========================================================================
-  function initFrenchOfficialQuiz() {
+  function initFrenchOfficialQuiz(ocean) {
     const root = document.getElementById('fr-official-quiz-root');
     if (!root || !window.__METEO_DATA__) return;
 
@@ -14703,11 +14721,23 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
     const bestEl = document.getElementById('fr-official-best');
     const gradeBtn = document.getElementById('fr-official-grade-btn');
     const resetBtn = document.getElementById('fr-official-reset-btn');
-    const frToggle = document.getElementById('fr-official-toggle-fr');
     const filterBtns = [...root.querySelectorAll('[data-fro-filter]')];
 
     let modFilter = 'all';
-    let showFrench = true;
+    bindHintMotion(root, ocean);
+    for (const lang of ['fr', 'zh']) {
+      const toggle = document.getElementById(`fr-official-toggle-${lang}`);
+      const sync = hidden => root.classList.toggle(`hide-${lang}`, hidden);
+      bindMockSwitch(toggle, `meteo-v3-fr-official-hide-${lang}`, sync);
+      sync(toggle.checked);
+    }
+
+    // Keep selections, open explanations and grades in place when changing languages.
+    const bilingual = (zh, en) =>
+      `<span lang="zh-CN">${zh}</span><span class="quiz-en-only" lang="en">${en}</span>`;
+    const rationale = q => q.explanation_en.replace(
+      " (air humide = air sec + vapeur d'eau)", `<span lang="fr"> (air humide = air sec + vapeur d'eau)</span>`
+    );
 
     function updateBest() {
       if (!bestEl) return;
@@ -14726,36 +14756,33 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
       listEl.innerHTML = items.map((q, idx) => {
         const globalNum = allQuizzes.indexOf(q) + 1;
         const modTag = MODULE_LABELS[q.module_id] || 'Part 2';
-        const frLine = showFrench
-          ? `<p class="fr-quote" style="margin:6px 0"><strong>FR 原题 (${esc(q.slide_label || '')})：</strong><em>${esc(q.prompt_fr)}</em></p>`
-          : '';
         return `
           <div class="mcq-item quiz-official" id="fro-row-${esc(q.id)}" data-searchable="1" data-search-text="${esc(q.prompt_en + ' ' + q.prompt_fr + ' ' + q.explanation_zh)}">
             <div class="source-row">
-              <span class="source-pill official">法方讲义原题 · Official Quiz #${globalNum}</span>
-              <span class="source-meta">${esc(modTag)} · ${esc(q.slide_label || '')}</span>
+              <span class="source-pill official"><span lang="zh-CN">法方讲义原题 · </span>Official Quiz #${globalNum}</span>
+              <span class="source-meta">${bilingual(esc(modTag), esc(modTag.split(' · ')[0]))} · ${esc(q.slide_label || '')}</span>
             </div>
             <div style="margin:6px 0"><strong>${idx + 1}.</strong> ${q.prompt_en}</div>
-            ${frLine}
+            <p class="fr-quote" lang="fr" style="margin:6px 0"><strong>FR <span lang="zh-CN">原题 </span>(${esc(q.slide_label || '')})</strong> <em>${esc(q.prompt_fr)}</em></p>
             <div class="mcq-options">
               ${q.options_en.map((opt, oi) => `
                 <label class="mcq-opt">
                   <input type="radio" name="fro-${esc(q.id)}" value="${oi}">
                   <span>
                     <strong>${String.fromCharCode(65 + oi)}.</strong> ${opt}
-                    ${showFrench && q.options_fr?.[oi] ? `<small class="opt-sub-fr"> / ${esc(q.options_fr[oi])}</small>` : ''}
-                    ${q.options_zh?.[oi] ? `<small class="opt-sub-zh">（${esc(q.options_zh[oi])}）</small>` : ''}
+                    ${q.options_fr?.[oi] ? `<small class="opt-sub-fr" lang="fr"> / ${esc(q.options_fr[oi])}</small>` : ''}
+                    ${q.options_zh?.[oi] ? `<small class="opt-sub-zh" lang="zh-CN">（${esc(q.options_zh[oi])}）</small>` : ''}
                   </span>
                 </label>
               `).join('')}
             </div>
             <div class="mcq-fb" id="fro-fb-${esc(q.id)}" style="font-size:13px;margin-top:8px"></div>
             <details class="path-answer" style="margin-top:6px">
-              <summary>直接查看官方答案与精解（Reveal Official Key）</summary>
+              <summary>${bilingual('直接查看官方答案与精解（Reveal Official Key）', 'Reveal Official Key')}</summary>
               <div class="path-answer-body">
-                <p><strong>正确答案：${String.fromCharCode(65 + q.answer_index)} — ${q.options_en[q.answer_index]}</strong></p>
-                <p><strong>中文精解：</strong>${q.explanation_zh}</p>
-                <p><strong>English Rationale:</strong> ${q.explanation_en}</p>
+                <p><strong>${bilingual('正确答案：', 'Correct answer: ')}${String.fromCharCode(65 + q.answer_index)} — ${q.options_en[q.answer_index]}</strong></p>
+                <p lang="zh-CN"><strong>中文精解：</strong>${q.explanation_zh}</p>
+                <p><strong>English Rationale:</strong> ${rationale(q)}</p>
               </div>
             </details>
           </div>
@@ -14778,7 +14805,9 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
         row?.classList.add(ok ? 'is-correct' : 'is-wrong');
         const ansLetter = String.fromCharCode(65 + q.answer_index);
         if (fb) {
-          fb.innerHTML = `${ok ? '<strong style="color:var(--emerald)">✓ 正确</strong>' : `<strong style="color:var(--burgundy)">✗ 官方答案：${ansLetter}</strong>`} — ${q.explanation_zh}`;
+          const verdict = ok ? bilingual('✓ 正确', '✓ Correct') :
+            bilingual(`✗ 官方答案：${ansLetter}`, `✗ Correct answer: ${ansLetter}`);
+          fb.innerHTML = `<strong style="color:var(--${ok ? 'emerald' : 'burgundy'})">${verdict}</strong> — ${bilingual(q.explanation_zh, rationale(q))}`;
         }
       });
 
@@ -14792,7 +14821,7 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
       }
       if (resultEl) {
         resultEl.hidden = false;
-        resultEl.innerHTML = `法方讲义原题核对得分：<strong>${correct} / ${items.length}</strong>${correct === items.length ? ' — 讲义原题全部拿下！' : ' — 优先复盘标红原题，这 13 题是法方最核心概念锚点。'}`;
+        resultEl.innerHTML = `${bilingual('法方讲义原题核对得分：', 'Score: ')}<strong>${correct} / ${items.length}</strong><span lang="zh-CN">${correct === items.length ? ' — 讲义原题全部拿下！' : ' — 优先复盘标红原题。'}</span>`;
       }
       renderMathIn(listEl);
     }
@@ -14802,14 +14831,6 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
       filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
       render();
     }));
-    if (frToggle) {
-      frToggle.addEventListener('click', () => {
-        showFrench = !showFrench;
-        frToggle.setAttribute('aria-pressed', String(showFrench));
-        frToggle.textContent = showFrench ? '隐藏法语原文（纯英文视角）' : '显示法语原题对照';
-        render();
-      });
-    }
     if (gradeBtn) gradeBtn.addEventListener('click', grade);
     if (resetBtn) resetBtn.addEventListener('click', render);
 
@@ -15062,7 +15083,10 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
     let press = null;
     let suppressClick = false;
 
-    try { input.checked = localStorage.getItem(key) !== 'false'; } catch {}
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved !== null) input.checked = saved === 'true';
+    } catch {}
     input.addEventListener('change', () => {
       apply(input.checked);
       try { localStorage.setItem(key, String(input.checked)); } catch {}
@@ -15267,6 +15291,21 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
 
     if (genBtn) genBtn.addEventListener('click', generate);
     if (gradeBtn) gradeBtn.addEventListener('click', grade);
+    bindHintMotion(root, ocean);
+    bindMockSwitch(bankToggle, STORAGE_WANG_BANK, on => {
+      const bank = document.getElementById('wang-word-bank-wrap');
+      bank.inert = !on;
+      bank.hidden = !on;
+    });
+    const syncClues = on => paperEl.classList.toggle('hide-zh-clues', !on);
+    bindMockSwitch(clueToggle, STORAGE_WANG_CLUES, syncClues);
+    syncClues(clueToggle.checked);
+
+    updateBest();
+    generate();
+  }
+
+  function bindHintMotion(root, ocean) {
     const hints = root.querySelector('.mock-hint-controls');
     // When the current frame is already late, yield the background canvas
     // for the gesture. Never resume a user-paused Ocean.
@@ -15291,21 +15330,10 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
     hints.addEventListener('pointermove', e => { if (e.buttons === 1) prioritizeSwitch(); });
     hints.addEventListener('pointerup', prioritizeSwitch);
     hints.addEventListener('keydown', () => root.classList.remove('mock-motion'));
-    bindMockSwitch(bankToggle, STORAGE_WANG_BANK, on => {
-      const bank = document.getElementById('wang-word-bank-wrap');
-      bank.inert = !on;
-      bank.hidden = !on;
-    });
-    const syncClues = on => paperEl.classList.toggle('hide-zh-clues', !on);
-    bindMockSwitch(clueToggle, STORAGE_WANG_CLUES, syncClues);
-    syncClues(clueToggle.checked);
-
-    updateBest();
-    generate();
   }
 
   window.initMeteoSprintAndGlossary = function initMeteoSprintAndGlossary(ocean) {
-    initFrenchOfficialQuiz();
+    initFrenchOfficialQuiz(ocean);
     initFrenchSelfAuthoredExam();
     initWangCoreGlossary();
     initWangCoreMock(ocean);
