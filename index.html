@@ -2246,6 +2246,52 @@ html[data-theme="dark"] .gloss-cloze {
   padding: 18px 20px;
   margin: 16px 0 22px;
 }
+#wang-mock-root { scroll-margin-top: calc(var(--topbar-h) + 16px); }
+.mock-hint-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+@media (max-width: 640px) {
+  .mock-hint-controls { margin-left: 0; }
+}
+.mock-clue-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.mock-clue-switch input {
+  appearance: none;
+  width: 30px;
+  height: 17px;
+  margin: 0;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--muted);
+  cursor: pointer;
+}
+.mock-clue-switch input::before {
+  content: "";
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+.mock-clue-switch input:checked { background: var(--emerald); }
+.mock-clue-switch input:checked::before { transform: translateX(13px); }
+@media (forced-colors: active) {
+  .mock-clue-switch input { appearance: auto; }
+  .mock-clue-switch input::before { content: none; }
+}
+.cloze-zh-clue {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.hide-zh-clues .cloze-zh-clue { display: none; }
 .word-bank {
   display: flex;
   flex-wrap: wrap;
@@ -10836,7 +10882,13 @@ L 693.206154 213.743492
       <div class="viz-toolbar">
         <button type="button" class="viz-btn active" id="wang-mock-gen-btn">↻ 重新随机组卷（15 空 + 5 选）</button>
         <button type="button" class="viz-btn" id="wang-mock-grade-btn" style="border-color:var(--emerald);color:var(--emerald);font-weight:700">✓ 交卷判分与拼写核对</button>
-        <button type="button" class="viz-btn" id="wang-mock-bank-toggle" aria-pressed="false" style="margin-left:auto">隐藏词库（闭卷纯默写）</button>
+        <div class="mock-hint-controls">
+          <button type="button" class="viz-btn" id="wang-mock-bank-toggle" aria-pressed="false">隐藏词库</button>
+          <label class="viz-btn mock-clue-switch">
+            中文线索
+            <input type="checkbox" role="switch" id="wang-mock-clue-toggle" aria-controls="wang-mock-paper" checked>
+          </label>
+        </div>
       </div>
       <div class="score-banner" id="wang-mock-result" hidden></div>
       <div id="wang-mock-paper"></div>
@@ -14165,6 +14217,7 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
   const STORAGE_FR_OFFICIAL = 'meteo-v3-fr-official-best';
   const STORAGE_FR_DRILL = 'meteo-v3-fr-drill-best';
   const STORAGE_WANG_MOCK = 'meteo-v3-wang-mock-best';
+  const STORAGE_WANG_CLUES = 'meteo-v3-wang-mock-zh-clues';
 
   function esc(s) {
     return String(s || '')
@@ -14600,6 +14653,7 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
     const genBtn = document.getElementById('wang-mock-gen-btn');
     const gradeBtn = document.getElementById('wang-mock-grade-btn');
     const bankToggleBtn = document.getElementById('wang-mock-bank-toggle');
+    const clueToggle = document.getElementById('wang-mock-clue-toggle');
 
     let currentCloze = [];
     let currentMcqs = [];
@@ -14622,7 +14676,7 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
       const bankHtml = `
         <div id="wang-word-bank-wrap" ${showWordBank ? '' : 'hidden'}>
           <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px">
-            Word Bank（源自王涛 30 词扫描原表 · 点击词条一键填入当前空格，或点击上方按钮切换纯默写闭卷模式）
+            Word Bank（源自王涛 30 词扫描原表 · 点击词条填入当前空格，可分别关闭词库和中文线索）
           </div>
           <div class="word-bank">
             ${bankWords.map(w => `<button type="button" class="bank-chip" data-word="${esc(w)}">${esc(w)}</button>`).join('')}
@@ -14636,7 +14690,7 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
         return `
           <div class="cloze-item" id="wcloze-row-${i}">
             <div><strong>${i + 1}.</strong> ${esc(parts[0])}${inputHtml}${esc(parts.slice(1).join('______'))}</div>
-            <div style="font-size:12.5px;color:var(--muted);margin-top:4px">原表 #${t.no} 中文线索：${esc(t.zh)}</div>
+            <div class="cloze-zh-clue">原表 #${t.no} 中文线索：${esc(t.zh)}</div>
             <div class="cloze-fb" id="wcloze-fb-${i}" style="font-size:13px;margin-top:4px"></div>
           </div>
         `;
@@ -14745,9 +14799,19 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
       bankToggleBtn.addEventListener('click', () => {
         showWordBank = !showWordBank;
         bankToggleBtn.setAttribute('aria-pressed', String(!showWordBank));
-        bankToggleBtn.textContent = showWordBank ? '隐藏词库（闭卷纯默写）' : '显示选词词库';
+        bankToggleBtn.textContent = showWordBank ? '隐藏词库' : '显示词库';
         const wrap = document.getElementById('wang-word-bank-wrap');
         if (wrap) wrap.hidden = !showWordBank;
+      });
+    }
+
+    if (clueToggle) {
+      const syncClues = () => paperEl.classList.toggle('hide-zh-clues', !clueToggle.checked);
+      try { clueToggle.checked = localStorage.getItem(STORAGE_WANG_CLUES) !== 'false'; } catch {}
+      syncClues();
+      clueToggle.addEventListener('change', () => {
+        syncClues();
+        try { localStorage.setItem(STORAGE_WANG_CLUES, String(clueToggle.checked)); } catch {}
       });
     }
 
