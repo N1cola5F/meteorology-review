@@ -2014,6 +2014,131 @@ html[data-theme="dark"] .term-pill {
   color: var(--ink);
 }
 
+/* 法方速读 */
+.fast-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 16px;
+  margin: 6px 0 14px;
+  border-radius: 13px;
+  background: #1e3a5f;
+  box-shadow: inset 0 1px 1px #ffffff47, 0 3px 9px #17233b24;
+}
+.fast-entry, .fast-entry:hover { color: #fffdf7; text-decoration: none; }
+.fast-entry span { font-size: 14px; color: #e2ebf3; }
+.fast-entry b { font: 20px/1 var(--font-serif); }
+#fr-fast {
+  background: color-mix(in srgb, var(--card-surface) 40%, var(--paper));
+  padding: 24px clamp(16px,3vw,36px);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--burgundy);
+  box-shadow: 2px 2px 0 var(--cream-deep);
+}
+.fast-head p, .fast-given, .fast-extra p { margin: 6px 0 10px; color: var(--ink-soft); }
+.fast-head nav, .fast-title, .fast-block h3, .fast-links {
+  display: flex;
+  gap: 6px 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.fast-head nav a, .fast-links a { color: var(--navy); font-weight: 700; font-size: 14px; }
+.fast-stage { scroll-margin-top: calc(var(--topbar-h) + 14px); }
+.fast-title {
+  margin-top: 22px;
+  padding: 0 0 7px;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--burgundy);
+}
+.fast-title h2 { color: var(--burgundy); margin: 0; font-size: 21px; }
+.fast-mask {
+  padding: 8px 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 11px;
+  color: var(--navy);
+  background: var(--card-surface);
+  box-shadow: 0 2px 5px #1118230d;
+  font: 600 14px/1.45 var(--font-serif);
+}
+.fast-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 36px; }
+.fast-block h3 {
+  color: var(--navy);
+  font-size: 17px;
+  justify-content: space-between;
+  margin: 16px 0 0;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+}
+.fast-block small, .fast-note { font-size: 12.5px; color: var(--muted); font-weight: 400; }
+.fast-row { padding: 0; border-bottom: 1px solid var(--line-soft); }
+.fast-row summary, .fast-extra summary {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 9px 0;
+  font-weight: 700;
+  list-style: none;
+  line-height: 1.55;
+}
+#fr-fast summary::-webkit-details-marker { display: none; }
+.fast-row summary span { flex: none; width: 20px; color: var(--burgundy); font: 600 13px var(--font-mono); }
+#fr-fast summary::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+  margin: 0 6px 0 auto;
+  align-self: center;
+}
+#fr-fast details[open] > summary::after { transform: rotate(45deg); }
+.fast-answer {
+  margin: -4px 20px 11px 28px;
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
+.fast-answer b, .fast-extra b { color: var(--navy); }
+.fast-term { color: var(--muted); }
+.fast-given { margin-top: 14px; padding: 10px 14px; background: var(--navy-soft); }
+.fast-calc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.fast-calc div { background: var(--emerald-soft); padding: 8px 12px; }
+.fast-calc strong { display: block; font-size: 18px; color: var(--emerald); }
+.fast-extra { margin-top: 18px; border-left: 3px solid var(--emerald); padding: 0 14px; }
+.fast-extra summary { color: var(--emerald); }
+.fast-links { justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--line); }
+@media (hover:hover) and (pointer:fine) {
+  #fr-fast summary:hover { color: var(--burgundy); }
+  .fast-mask:hover { background: var(--navy-soft); }
+  .fast-entry:hover b { transform: translateX(3px); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .fast-entry, .fast-entry b, .fast-mask, #fr-fast summary::after { transition: transform 160ms var(--ease-out); }
+  .fast-entry:active, .fast-mask:active { transform: scale(.98); }
+  .fast-row[open] .fast-answer { transition: opacity 150ms ease-out, transform 170ms var(--ease-out); }
+  @starting-style { .fast-row[open] .fast-answer { opacity: 0; transform: translateY(-3px); } }
+}
+@media (max-width: 840px) {
+  .fast-columns, .fast-calc { grid-template-columns: minmax(0,1fr); }
+  .fast-entry { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; padding: 8px 12px; }
+  .fast-entry b { grid-row: 1/3; grid-column: 2; }
+  .fast-entry span { font-size: 12.5px; }
+  #fr-fast h1 { font-size: 24px; }
+  .fast-answer { margin-right: 0; }
+  .fast-title { gap: 4px; }
+  .fast-title h2 { font-size: 17px; }
+  .fast-mask { font-size: 13px; padding: 8px; }
+  .fast-head nav { gap: 4px 10px; }
+  .fast-head nav a { font-size: 13px; }
+  .fast-calc strong { font-size: 16px; }
+}
+@media print {
+  .fast-entry, .fast-mask, .fast-head nav, .fast-links { display: none; }
+  .fast-row { break-inside: avoid; }
+}
+
 /* ═══════════════ 交互沙盘内部控件布局 ═══════════════ */
 .viz-header {
   display: flex;
@@ -3379,6 +3504,9 @@ html[data-theme="dark"] .vocab-en-cell {
       </a>
 
       <div class="sidebar-group-title">主攻 · 法方原讲义顺序 (GUIET)</div>
+      <a class="nav-link" href="#fr-fast">
+        <b>速</b><span>法方最短复习路径<small>13 道课堂题要点 · 巴黎冷锋五问</small></span><span class="nav-badge">5 分钟</span>
+      </a>
       
   <a class="nav-link" href="#fr-01-atmosphere-forecast">
     <b>01</b>
@@ -3451,9 +3579,10 @@ html[data-theme="dark"] .vocab-en-cell {
     <header class="chapter-head">
       <div class="eyebrow">ZFAI · S7 · ME7001 · 100% English Closed-Book Final Exam</div>
       <h1>《气象学》期末主攻复习空间</h1>
+      <a class="fast-entry" href="#fr-fast"><strong>法方最短复习路径</strong><span>3 分钟过课堂题，2 分钟算冷锋</span><b aria-hidden="true">→</b></a>
       <p class="chapter-sub">主攻法方 Quentin GUIET（Part 2 四讲 + 巴黎冷锋五问） × 独立中方王涛重点板块（30 词原表 + 标准大气）</p>
       <p class="chapter-intro">
-        全卷 <strong>100% 全英文闭卷、共 40 题</strong>（中、法两位老师各出 20 题）。中方王老师重点已明确锁定在<strong>标准大气三大常数</strong>与<strong>30 条扫描词汇原表</strong>，现单独划出独立板块；主页面严格按照<strong>法方 Quentin GUIET 原讲义 141 页顺序</strong>重排为四讲 + 巴黎冷锋可演算压轴案例，并将讲义原题与自编练习严格分源，不混抽、不误标。
+        全卷 <strong>40 道英文题</strong>，中、法两位老师各出 20 题。法方按<strong>原讲义 141 张幻灯片</strong>分为四讲和巴黎冷锋案例，课堂题与自编题分开练习。中方可直接复习<strong>标准大气三大常数</strong>和<strong>30 条扫描词汇原表</strong>。
       </p>
       <div class="edition">
         <span class="live-dot"></span>
@@ -3468,7 +3597,7 @@ html[data-theme="dark"] .vocab-en-cell {
       <div class="focus-box primary-fr">
         <span class="source-pill official">当前主攻 · 20 题（法方 Quentin GUIET）</span>
         <h3>按法方原讲义顺序吃透 4 大部分 + 巴黎冷锋五问</h3>
-        <p>覆盖 <code>Part 2.pdf</code> 全部 141 页：从大气质量/WWW/集合预报，到水汽相变/DALR 与 SALR，再到十云属/ICAO 云幕/贝吉龙与天气雷达，最后贯通大气环流与巴黎冷锋两段绝热演算。</p>
+        <p>按 <code>Part 2.pdf</code> 全部 141 张幻灯片的顺序，依次复习观测与预报、水汽与绝热抬升、云与降水、大气环流，最后做巴黎冷锋案例。</p>
         <div class="focus-actions">
           <a class="focus-link" href="#fr-01-atmosphere-forecast">从 Part 1 开始 →</a>
           <a class="focus-link" href="#fr-05-paris-case">巴黎冷锋五问演算 →</a>
@@ -3583,6 +3712,103 @@ html[data-theme="dark"] .vocab-en-cell {
     </div>
   </section>
 
+    <section class="chapter" lang="zh-CN" id="fr-fast" hidden>
+    <header class="fast-head">
+      <h1>法方最短复习路径</h1>
+      <p>先用 <b>3 分钟</b>过 13 道课堂题，再用 <b>2 分钟</b>算冷锋。遮住答案后，点题目核对。</p>
+      <nav aria-label="速读跳转"><a href="#fast-concepts">01　课堂题要点</a><a href="#fast-paris">02　巴黎冷锋五问</a></nav>
+    </header>
+    <section class="fast-stage" id="fast-concepts">
+      <div class="fast-title"><h2>01　课堂题要点</h2><button type="button" class="fast-mask">遮住答案</button></div>
+      <div class="fast-columns"><div>
+    <section class="fast-block" data-searchable>
+      <h3>观测与预报<small>讲义第 35–38 张</small></h3>
+      <details class="fast-row" open>
+    <summary><span>01</span>为什么要交换全球观测资料？</summary>
+    <div class="fast-answer">天气系统会<b>跨越国界</b>。上游的气象观测<span class="fast-term">（<span lang="en">meteorological observations</span>）</span>能改进本地预报。</div>
+  </details><details class="fast-row" open>
+    <summary><span>02</span>集合预报解决什么问题？</summary>
+    <div class="fast-answer">集合预报<span class="fast-term">（<span lang="en">ensemble forecast</span>）</span>比较多种可能情景，估计<b>预报不确定性</b><span class="fast-term">（<span lang="en">forecast uncertainty</span>）</span>。结果越分散，通常越不确定。</div>
+  </details>
+    </section>
+    <section class="fast-block" data-searchable>
+      <h3>水汽与饱和<small>讲义第 75–82 张</small></h3>
+      <details class="fast-row" open>
+    <summary><span>03</span>湿空气由什么组成？</summary>
+    <div class="fast-answer">湿空气<span class="fast-term">（<span lang="en">moist air</span>）</span>＝<b>干空气</b><span class="fast-term">（<span lang="en">dry air</span>）</span>＋<b>水汽</b><span class="fast-term">（<span lang="en">water vapour</span>）</span>。水汽本身看不见。</div>
+  </details><details class="fast-row" open>
+    <summary><span>04</span>什么时候达到饱和？</summary>
+    <div class="fast-answer">给定温度下，水汽压达到饱和水汽压<span class="fast-term">（<span lang="en">saturation vapour pressure</span>）</span>，此时<b>相对湿度</b><span class="fast-term">（<span lang="en">relative humidity</span>）</span>为 <b>100%</b>。</div>
+  </details><details class="fast-row" open>
+    <summary><span>05</span>达到饱和有哪三条路？</summary>
+    <div class="fast-answer"><b>增加水汽</b><span class="fast-term">（<span lang="en">addition of water vapour</span>）</span>、<b>冷却</b><span class="fast-term">（<span lang="en">cooling</span>）</span>、<b>混合</b><span class="fast-term">（<span lang="en">mixing</span>）</span>都可能使空气达到饱和<span class="fast-term">（<span lang="en">saturation</span>）</span>。</div>
+  </details><details class="fast-row" open>
+    <summary><span>06</span>露点怎么定义？</summary>
+    <div class="fast-answer"><b>气压和水汽含量不变</b>，空气冷却到饱和时的温度叫露点<span class="fast-term">（<span lang="en">dew point</span>）</span>。气温越接近露点，空气越接近饱和。</div>
+  </details>
+    </section></div><div>
+    <section class="fast-block" data-searchable>
+      <h3>云与降水<small>讲义第 112–117 张</small></h3>
+      <details class="fast-row" open>
+    <summary><span>07</span>看得见的云是什么？</summary>
+    <div class="fast-answer">悬浮的<b>液态水滴</b><span class="fast-term">（<span lang="en">water droplets</span>）</span>、<b>冰晶</b><span class="fast-term">（<span lang="en">ice crystals</span>）</span>，或两者共存。</div>
+  </details><details class="fast-row" open>
+    <summary><span>08</span>哪种云形提示大气不稳定？</summary>
+    <div class="fast-answer">不稳定时，<b>积状云</b><span class="fast-term">（<span lang="en">cumuliform clouds</span>）</span>向上隆起、垂直发展。稳定时，层状云<span class="fast-term">（<span lang="en">stratiform clouds</span>）</span>易水平铺展。</div>
+  </details><details class="fast-row" open>
+    <summary><span>09</span>冷的混合云里，冰晶怎么长大？</summary>
+    <div class="fast-answer"><b>贝吉龙效应</b><span class="fast-term">（<span lang="en">Bergeron effect</span>）</span>。冰面饱和水汽压低于水面，过冷水滴蒸发，水汽在冰晶上凝华。</div>
+  </details>
+    </section>
+    <section class="fast-block" data-searchable>
+      <h3>大气环流<small>讲义第 125–132 张</small></h3>
+      <details class="fast-row" open>
+    <summary><span>10</span>大气环流描述什么尺度？</summary>
+    <div class="fast-answer">大气环流<span class="fast-term">（<span lang="en">general circulation</span>）</span>描述<b>大范围、长时间</b>的平均气流。讲义给出超过 1,000 千米，持续数周至数月。</div>
+  </details><details class="fast-row" open>
+    <summary><span>11</span>水平和垂直运动，谁占主导？</summary>
+    <div class="fast-answer"><b>水平运动</b><span class="fast-term">（<span lang="en">horizontal motion</span>）</span>占主导，速度量级约为垂直运动<span class="fast-term">（<span lang="en">vertical motion</span>）</span>的 <b>100～1,000 倍</b>。</div>
+  </details><details class="fast-row" open>
+    <summary><span>12</span>什么叫天气尺度扰动？</summary>
+    <div class="fast-answer">天气尺度扰动<span class="fast-term">（<span lang="en">synoptic perturbation</span>）</span>是相对平均环流的<b>暂时偏离</b><span class="fast-term">（<span lang="en">temporary departure</span>）</span>。</div>
+  </details><details class="fast-row" open>
+    <summary><span>13</span>能量向哪里输送？</summary>
+    <div class="fast-answer">经向能量输送<span class="fast-term">（<span lang="en">meridional energy transport</span>）</span>的总体方向是<b>从赤道向两极</b>。</div>
+  </details>
+    </section></div></div>
+    </section>
+    <section class="fast-stage" id="fast-paris" data-searchable>
+      <div class="fast-title"><h2>02　巴黎冷锋五问</h2><button type="button" class="fast-mask">遮住答案</button></div>
+      <p class="fast-given">巴黎地面气温 <b>20°C</b>，露点 <b>14°C</b>，风向 <b>220°</b>，气压持续下降。冷锋把气块抬升到 <b>1,500 米</b>。题设每上升 100 米，未饱和时降 1°C，饱和后降 0.6°C。</p>
+      <div class="fast-block">
+        <h3>读图、计算和解释<small>讲义第 134–141 张</small></h3>
+        <details class="fast-row" open>
+    <summary><span>01</span>怎么看风向和气压变化？</summary>
+    <div class="fast-answer">气压<span class="fast-term">（<span lang="en">pressure</span>）</span>、气温<span class="fast-term">（<span lang="en">temperature</span>）</span>、湿度<span class="fast-term">（<span lang="en">humidity</span>）</span>描述状态，风<span class="fast-term">（<span lang="en">wind</span>）</span>描述运动。<b>220° 指风从西南吹来</b>。持续降压提示低压或锋面可能正在接近。</div>
+  </details><details class="fast-row" open>
+    <summary><span>02</span>云底多高？为什么不用额外加水汽？</summary>
+    <div class="fast-answer">气温露点差<span class="fast-term">（<span lang="en">dew point depression</span>）</span>为 20 − 14 ＝ <b>6°C</b>。抬升凝结高度<span class="fast-term">（<span lang="en">lifting condensation level，LCL</span>）</span>约为 <b>125 × 6 ＝ 750 米</b>。上升膨胀使气块冷却，原有水汽就能达到饱和并开始凝结。</div>
+  </details><details class="fast-row" open>
+    <summary><span>03</span>抬到 1,500 米时，气块是多少度？</summary>
+    <div class="fast-answer"><b>在 750 米处分段</b>，两段各上升 750 米。按本题给定的递减率计算。<div class="fast-calc"><div>干绝热递减率<span class="fast-term">（<span lang="en">dry adiabatic lapse rate，DALR</span>）</span><strong>20 − 7.5 × 1 ＝ 12.5°C</strong></div><div>饱和绝热递减率<span class="fast-term">（<span lang="en">saturated adiabatic lapse rate，SALR</span>）</span><strong>12.5 − 7.5 × 0.6 ＝ 8°C</strong></div></div>饱和后，凝结释放<b>潜热</b><span class="fast-term">（<span lang="en">latent heat</span>）</span>，抵消一部分膨胀降温。第二段只算 1,500 − 750 米。</div>
+  </details><details class="fast-row" open>
+    <summary><span>04</span>冷锋为什么会成云，却未必立即下雨？</summary>
+    <div class="fast-answer">冷锋<span class="fast-term">（<span lang="en">cold front</span>）</span>处的冷空气楔入暖湿空气下方，迫使它抬升、降温、凝结，可形成积云<span class="fast-term">（<span lang="en">cumulus</span>）</span>或积雨云<span class="fast-term">（<span lang="en">cumulonimbus</span>）</span>。<b>云滴太小，容易被上升气流托住</b>。暖云中水滴可碰并<span class="fast-term">（<span lang="en">coalescence</span>）</span>长大，冷的混合云中还可发生贝吉龙效应。</div>
+  </details><details class="fast-row" open>
+    <summary><span>05</span>航空风险和原因怎样配对？</summary>
+    <div class="fast-answer">强烈升降气流 → <b>颠簸</b><span class="fast-term">（<span lang="en">turbulence</span>）</span>。风向或风速骤变 → <b>风切变</b><span class="fast-term">（<span lang="en">wind shear</span>）</span>。过冷水滴<span class="fast-term">（<span lang="en">supercooled droplets</span>）</span>撞击机体冻结 → <b>飞机积冰</b><span class="fast-term">（<span lang="en">aircraft icing</span>）</span>。强降水 → <b>能见度</b><span class="fast-term">（<span lang="en">visibility</span>）</span>降低。</div>
+  </details>
+      </div>
+    </section>
+    <details class="fast-extra" data-searchable>
+      <summary>还有 1 分钟？再辨清三个易混点</summary>
+      <p><b>云底和云幕。</b>本题估算的云底（cloud base）是 750 米。实测 2,000 英尺处云量 3/8，5,000 英尺处为 5/8。按讲义，云幕高（ceiling）取低于 20,000 英尺且云量至少 5/8 的最低一层，故选 <b>5,000 英尺</b>。</p>
+      <p><b>过饱和与过冷。</b>过饱和（supersaturation）指实际水汽压高于相应的饱和值。过冷（supercooling）指水低于冰点仍保持液态。</p>
+      <p><b>三段纬度。</b>从赤道到极地依次记 0°～30° 哈德莱环流（Hadley cell）、30°～60° 中纬西风（westerlies）与罗斯贝波（Rossby waves）、60°～90° 极地环流（polar cell）。</p>
+    </details>
+    <p class="fast-note">依据法方讲义整理。考试说明只确认法方出 20 题，未列明题型或各讲占比。</p>
+    <footer class="fast-links"><a href="#fr-fast">回到开头 ↑</a><a href="#fr-official-quiz-root">做 13 道课堂题 →</a><a href="#lab-paris-bilan">练一次变式计算 →</a></footer>
+  </section>
     
     <section class="chapter" id="fr-01-atmosphere-forecast" hidden>
       <header class="chap-head" style="border-left-color: var(--navy)">
@@ -15090,6 +15316,19 @@ window.renderTeXString = function renderTeXString(tex, displayMode) {
     (function () {
       'use strict';
       let ocean;
+      for (const stage of document.querySelectorAll('.fast-stage')) {
+        const mask = stage.querySelector('.fast-mask');
+        const rows = [...stage.querySelectorAll('.fast-row')];
+        const sync = () => {
+          mask.textContent = rows.some(row => row.open) ? '遮住答案' : '展开答案';
+        };
+        mask.addEventListener('click', () => {
+          const open = !rows.some(row => row.open);
+          rows.forEach(row => { row.open = open; });
+          sync();
+        });
+        rows.forEach(row => row.addEventListener('toggle', sync));
+      }
       if (window.CharacterOcean && typeof window.CharacterOcean.mountCharacterOcean === 'function') {
         ocean = window.CharacterOcean.mountCharacterOcean({ storagePrefix: 'meteo-ocean' });
       }
